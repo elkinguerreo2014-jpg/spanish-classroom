@@ -713,7 +713,7 @@ textarea { min-height: 110px; resize: vertical; }
     <div class="teacher-metrics">
       <div class="metric"><span class="metric-icon" aria-hidden="true">◫</span><strong id="metricRooms">0</strong><span>Salas creadas</span></div>
       <div class="metric"><span class="metric-icon" aria-hidden="true">◉</span><strong id="metricOpen">0</strong><span>Salas abiertas</span></div>
-      <div class="metric"><span class="metric-icon" aria-hidden="true">↗</span><strong id="metricJoined">0</strong><span>Con estudiante activo</span></div>
+      <div class="metric"><span class="metric-icon" aria-hidden="true">↗</span><strong id="metricJoined">0</strong><span>Con estudiante registrado</span></div>
     </div>
 
     <div class="desk-grid">
@@ -787,7 +787,7 @@ textarea { min-height: 110px; resize: vertical; }
     <div class="progress" role="progressbar" aria-label="Fases completadas" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progressBar">
       <span id="progressFill" style="width:0%"></span>
     </div>
-    <div class="stat" id="points">0/12 puntos</div>
+    <div class="stat" id="points">0/13 puntos</div>
   </div>
 
   <div class="layout">
@@ -815,14 +815,25 @@ textarea { min-height: 110px; resize: vertical; }
 </div>
 
 <script>
+window.addEventListener('error', event => {
+  const title = document.getElementById('remoteTitle');
+  const status = document.getElementById('remoteStatus');
+  if (title && status && title.textContent.includes('Conectando')) {
+    status.textContent = 'Error al iniciar el aula: ' + (event.message || 'No se pudo cargar el programa.');
+    status.className = 'err';
+  }
+});
+</script>
+<script>
 'use strict';
 
 /* Audio Feedback Synthesizer (Web Audio API - Zero external files) */
 let soundEnabled = true;
-const audioCtx = typeof AudioContext !== 'undefined' ? new AudioContext() : null;
+let audioCtx = null;
 function playTone(type) {
-  if (!soundEnabled || !audioCtx) return;
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (!soundEnabled || typeof AudioContext === 'undefined') return;
+  try { audioCtx ||= new AudioContext(); } catch { return; }
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.connect(gain);
@@ -992,7 +1003,7 @@ function canCompleteCurrent() {
 
 function updateChrome() {
   $('#progressText').textContent = `${S.done.length}/8 fases`;
-  $('#points').textContent = `${score()}/12 puntos`;
+  $('#points').textContent = `${score()}/13 puntos`;
   $('#progressFill').style.width = `${(S.done.length / 8) * 100}%`;
   $('#progressBar').setAttribute('aria-valuenow', S.done.length);
   $('#clueCountBadge').textContent = `${S.clues.length}/4`;
@@ -1351,7 +1362,7 @@ function render() {
 
       ${talk('Lee tu informe en voz alta con entonación profesional y responde a la pregunta final de tu profesor: «¿Qué habrías hecho tú si el sistema no hubiera guardado ninguna copia?»')}
 
-      ${S.done.includes(7) ? `
+      ${S.done.length === 8 ? `
         <div class="finish">
           <div class="tag">EXPEDIENTE VERIFICADO · CASO CERRADO</div>
           <h2 style="margin:4px 0">¡Investigación completada con éxito!</h2>
@@ -1362,8 +1373,8 @@ function render() {
               <div class="muted">Especialidad: ${roleData[roleIdx].name} · Estrategia: ${decNames[decIdx]}</div>
             </div>
             <div class="scoreline" style="margin:0">
-              <div class="scorecard"><strong>${score()}/12</strong>Puntuación</div>
-              <div class="scorecard"><strong>8/8</strong>Fases</div>
+              <div class="scorecard"><strong>${score()}/13</strong>Puntuación</div>
+              <div class="scorecard"><strong>${S.done.length}/8</strong>Fases</div>
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -1421,6 +1432,7 @@ function bindDragAndDrop() {
         const moved = S.order.splice(dragSrcIdx, 1)[0];
         S.order.splice(targetIdx, 0, moved);
         S.answers.order_checked = false;
+        delete S.scores.order;
         playTone('click');
         render();
       }
@@ -1502,7 +1514,7 @@ function downloadReport() {
     '================================================',
     'Agente: ' + (S.answers.alias || 'Anónimo'),
     'Especialidad: ' + roleData[roleIdx].name,
-    'Puntuación técnica: ' + score() + '/12',
+    'Puntuación técnica: ' + score() + '/13',
     '',
     '1. JUSTIFICACIÓN DE ESTRATEGIA:',
     S.answers.reason || '—',
@@ -1512,8 +1524,7 @@ function downloadReport() {
     '',
     '3. RECOMENDACIÓN PREVENTIVA:',
     S.answers.advice || '—'
-  ].join('
-');
+  ].join('\n');
   const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
@@ -1570,7 +1581,7 @@ function downloadBadge() {
   ctx.strokeRect(48, 275, 250, 75);
   ctx.fillStyle = '#7ef7ce';
   ctx.font = 'bold 26px sans-serif';
-  ctx.fillText(`PUNTUACIÓN: ${score()}/12`, 68, 322);
+  ctx.fillText(`PUNTUACIÓN: ${score()}/13`, 68, 322);
 
   // Seal
   ctx.beginPath();
@@ -1628,7 +1639,9 @@ document.addEventListener('click', e => {
   if (b.id === 'teacherBtn') { S.teacher = !S.teacher; redraw(b); return; }
   if (b.id === 'resetBtn') {
     if (confirm('¿Reiniciar todo el expediente? Se borrarán tus respuestas actuales.')) {
+      const teacherMode = S.teacher;
       S = fresh();
+      S.teacher = teacherMode;
       navigate(0);
     }
     return;
@@ -1641,6 +1654,7 @@ document.addEventListener('click', e => {
     playTone('click');
     S.answers[d.choice] = Number(d.index);
     S.answers[d.choice + '_checked'] = false;
+    delete S.scores[d.choice];
     redraw(b);
     return;
   }
@@ -1660,6 +1674,7 @@ document.addEventListener('click', e => {
     if (k >= 0 && k < S.order.length) {
       [S.order[j], S.order[k]] = [S.order[k], S.order[j]];
       S.answers.order_checked = false;
+      delete S.scores.order;
       playTone('click');
       redraw(b);
     }
@@ -1711,7 +1726,7 @@ document.addEventListener('change', e => {
 render();
 </script>
 
-<!-- Firebase Realtime Sync Module (Granular updates + Conflict protection) -->
+<!-- Firebase Realtime Sync Module (Compatible with existing room security rules) -->
 <script type="module">
 const el = id => document.getElementById(id);
 const shell = document.querySelector('.shell');
@@ -1752,7 +1767,7 @@ function normalize(raw) {
         done: Array.isArray(v.done) ? v.done : [],
         answers: (v.answers && typeof v.answers === 'object') ? v.answers : {},
         scores: (v.scores && typeof v.scores === 'object') ? v.scores : {},
-        order: (Array.isArray(v.order) && v.order.length === 5) ? v.order : f.order,
+        order: (Array.isArray(v.order) && v.order.length === 5 && new Set(v.order).size === 5 && v.order.every(n => Number.isInteger(n) && n >= 0 && n < 5)) ? v.order : f.order,
         clues: Array.isArray(v.clues) ? v.clues : [],
         listened: Array.isArray(v.listened) ? v.listened : [],
         teacher: false
@@ -1818,16 +1833,16 @@ try {
       try { r = (await get(roomRef(invite))).val(); } catch { throw Error('Sala no disponible u ocupada.'); }
       if (!r || r.studentUid !== uid || !r.open || r.expiresAt <= Date.now()) throw Error('Esta sala está cerrada o ha vencido.');
 
-      S = normalize(r.state || r.answers);
+      S = normalize(r.answers);
       expiration = r.expiresAt;
       active = true;
 
-      // Granular state sync with debounce & flush on pagehide
+      // State sync with debounce and best-effort flush on pagehide
       const pushState = async () => {
         if (!active || Date.now() >= expiration) return;
         const cleanState = { ...S, teacher: false, updatedAt: Date.now() };
         try {
-          await update(roomRef(invite), { state: cleanState, answers: JSON.stringify(cleanState) });
+          await set(ref(db, 'rooms/' + invite + '/answers'), JSON.stringify(cleanState));
           if (active) status('Progreso guardado en tiempo real.');
         } catch (e) {
           status('Error al sincronizar: ' + (e.code || e.message), true);
@@ -1870,13 +1885,13 @@ try {
       el('emptyRoom').hidden = !!r;
       if (!r) return;
       const active = r.open && r.expiresAt > Date.now();
-      el('roomState').textContent = (active ? '● Sala abierta' : '○ Sala cerrada') + ' · ' + (r.studentUid ? 'Estudiante conectado' : 'Esperando estudiante');
+      el('roomState').textContent = (active ? '● Sala abierta' : '○ Sala cerrada') + ' · ' + (r.studentUid ? 'Estudiante registrado' : 'Esperando estudiante');
       el('closeRoom').disabled = !active;
       el('copyInvite').disabled = !active;
 
       const box = el('liveAnswers');
       box.replaceChildren();
-      const rawData = r.state || r.answers;
+      const rawData = r.answers;
       if (!rawData) {
         addAnswer(box, 'Estado', 'El estudiante aún no ha iniciado la actividad.');
         return;
@@ -1889,7 +1904,7 @@ try {
       addAnswer(grid, 'Nombre en clave', a.alias);
       addAnswer(grid, 'Fase actual', `${st.page + 1}/8 · ${missions[st.page][0]}`);
       addAnswer(grid, 'Completadas', `${st.done.length}/8`);
-      addAnswer(grid, 'Puntuación', `${Object.values(st.scores).reduce((x, y) => x + (Number(y) || 0), 0)}/12`);
+      addAnswer(grid, 'Puntuación', `${Object.values(st.scores).reduce((x, y) => x + (Number(y) || 0), 0)}/13`);
 
       for (const [k, optsArr] of Object.entries(choicesMap)) {
         if (a[k] !== undefined) {
@@ -1897,8 +1912,7 @@ try {
           addAnswer(grid, label, optsArr[a[k]] ?? '—');
         }
       }
-      addAnswer(box, 'Cronología ordenada', st.order.map((idx, pos) => `${pos + 1}. ${timelineEvents[idx].slice(0, 42)}…`).join('
-'));
+      addAnswer(box, 'Cronología ordenada', st.order.map((idx, pos) => `${pos + 1}. ${(timelineEvents[idx] || "Evento desconocido").slice(0, 42)}…`).join('\n'));
       addAnswer(box, 'Argumentación (Fase 7)', a.reason);
       addAnswer(box, 'Informe final (Fase 8)', a.report);
       addAnswer(box, 'Recomendación preventiva', a.advice);
