@@ -1,112 +1,2022 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La última señal · Misión B1</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La última señal · Expediente B1</title>
 <style>
-#remote{max-width:1120px;margin:24px auto 0;padding:0 24px}#remote .remote-panel{border:1px solid #394b67;border-radius:18px;padding:22px;background:#19243a;margin-bottom:16px}#remote h2{margin:0 0 8px}#remote p{margin:8px 0}#remote input{width:100%;padding:10px;color:#f4f6fd;background:#10172a;border:1px solid #52627b;border-radius:8px;margin:5px 0 12px}#remote label{display:block;color:#b6c4da}#remote .remote-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#remote .answer{white-space:pre-wrap;overflow-wrap:anywhere;background:#10172a;padding:10px;border-radius:8px;margin:5px 0 12px}#remote .live{color:#79f1c6}#remote .err{color:#ffacb0}#remote .room{border-top:1px solid #394b67;padding:10px 0}#remote [hidden],.shell[hidden]{display:none!important}#remote .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}#remote .muted{color:#b6c4da;font-size:14px}
+:root {
+  --bg: #0b0e1c;
+  --panel: #15192e;
+  --panel-alt: #1d233f;
+  --panel-soft: #262e52;
+  --ink: #f4f6ff;
+  --muted: #a4aecf;
+  --line: #30395e;
+  --mint: #7ef7ce;
+  --mint-dim: #19423a;
+  --purple: #b49eff;
+  --purple-dark: #684ad8;
+  --gold: #ffd484;
+  --bad: #ff9ea8;
+  --bad-dim: #462333;
+  --shadow: 0 20px 50px rgba(5, 8, 20, 0.45);
+  --radius: 18px;
+}
 
-:root{--bg:#10172a;--panel:#19243a;--panel2:#22314a;--ink:#f4f6fd;--muted:#b6c4da;--line:#394b67;--mint:#79f1c6;--purple:#b9a7ff;--gold:#ffcc79;--bad:#ffacb0;--shadow:0 18px 45px #070b1640}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#29274b 0,transparent 36%),radial-gradient(ellipse at 0 70%,#153843 0,transparent 40%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{cursor:default;opacity:.48}button:not(:disabled):hover{filter:brightness(1.13)}.shell{max-width:1120px;margin:auto;padding:24px 24px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.02em}.brand small{display:block;font-size:11px;letter-spacing:.17em;color:var(--muted);font-weight:600}.mark{width:44px;height:44px;border-radius:14px;background:var(--mint);color:#112b30;display:grid;place-items:center;font-size:25px}.tools{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;padding:10px 16px;font-weight:700}.btn.primary{background:var(--mint);color:#102d2a;border:1px solid var(--mint)}.btn.small{padding:7px 12px;font-size:13px}.btn.ghost{background:transparent}.progress-wrap{margin:24px 0 19px;display:flex;align-items:center;gap:12px}.progress{height:8px;border-radius:8px;background:#303c56;flex:1;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--purple));transition:width .25s}.stat{font-size:13px;color:var(--muted);white-space:nowrap}.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:18px}.sidebar,.stage{border:1px solid var(--line);background:#19243aed;border-radius:19px;box-shadow:var(--shadow)}.sidebar{padding:15px;align-self:start;position:sticky;top:12px}.sidehead{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin:3px 5px 12px}.nav{display:flex;flex-direction:column;gap:6px}.nav button{display:flex;text-align:left;align-items:center;gap:10px;background:none;border:1px solid transparent;color:var(--muted);border-radius:10px;padding:10px 8px;line-height:1.3}.nav button.active{background:#324461;color:var(--ink);border-color:#607c9b}.nav button.done .num{background:var(--mint);color:#17312c}.num{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#293851;flex:none;font-weight:800;font-size:12px}.nav b{display:block;font-size:13px}.nav small{font-size:11px}.sidefoot{border-top:1px solid var(--line);margin-top:15px;padding:14px 5px 0;color:var(--muted);font-size:12px}.stage{padding:clamp(18px,3vw,35px);min-height:625px}.meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mint)}.pill{border:1px solid #526780;padding:3px 9px;border-radius:20px;color:var(--muted);letter-spacing:0;text-transform:none}.stage h1{font-size:clamp(30px,5vw,47px);line-height:1.12;letter-spacing:-.045em;margin:13px 0 10px}.stage h2{font-size:20px;line-height:1.35;margin:26px 0 10px}.stage p{margin:8px 0 15px}.lead{font-size:18px;color:#dbe4f4;max-width:69ch}.scene{background:linear-gradient(125deg,#242f50,#18433f);border:1px solid #4c6577;border-radius:16px;padding:20px;margin:20px 0;position:relative;overflow:hidden}.scene h2{margin:0 0 8px}.scene p{max-width:65ch;margin:0}.signal{display:flex;gap:6px;align-items:end;height:40px;position:absolute;right:20px;top:18px;opacity:.8}.signal i{display:block;background:var(--mint);width:8px;border-radius:5px}.signal i:nth-child(1){height:10px}.signal i:nth-child(2){height:18px}.signal i:nth-child(3){height:28px}.signal i:nth-child(4){height:40px;background:#526b77}.scene.withsignal{padding-right:80px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{width:100%;text-align:left;padding:15px;background:#23334c;color:var(--ink);border:1px solid #465d7e;border-radius:12px;display:block;line-height:1.4}.choice b{display:block;font-size:17px;margin-bottom:4px}.choice small{color:var(--muted);font-size:13px}.choice.selected{border:2px solid var(--purple);padding:14px;background:#34375c}.choice.correct{border:2px solid var(--mint);padding:14px;background:#24463e}.choice.wrong{border:2px solid var(--bad);padding:14px}.choice .emoji{font-size:27px;display:block;margin-bottom:7px}.task{margin:20px 0;padding:16px;background:#142035;border:1px solid var(--line);border-radius:14px}.task h3{margin:0 0 10px;font-size:16px}.task p{margin:5px 0 12px}.talk{border-left:3px solid var(--gold);padding:10px 15px;background:#322f3e;border-radius:0 10px 10px 0;margin:22px 0;color:#f3e8d7}.talk b{color:var(--gold);display:block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}.talk p{margin:0}.feedback{min-height:25px;font-size:14px;margin:10px 0 0;color:var(--muted)}.feedback.good{color:var(--mint)}.feedback.bad{color:var(--bad)}.controls{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:30px;padding-top:17px;border-top:1px solid var(--line)}.controls .right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.reading{border:1px solid #51617c;border-radius:13px;padding:17px 19px;background:#25344b;margin:17px 0}.reading p{margin:0 0 12px}.reading p:last-child{margin:0}.vocab{font-size:13px;color:var(--muted);margin-top:10px}.vocab strong{color:var(--purple)}.lineitem{display:flex;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#27354e;margin:7px 0}.lineitem .txt{flex:1}.lineitem .order{font-weight:900;color:var(--purple);min-width:20px}.move{display:flex;gap:5px}.move button{border:1px solid #526680;background:#1b2940;color:var(--ink);border-radius:7px;width:35px;height:35px;font-size:18px}.person{padding:15px;background:#25364c;border:1px solid #435773;border-radius:12px}.person h3{margin:0 0 7px;font-size:17px}.person p{margin:0;color:#e0e8f5;font-size:15px}.person .avatar{font-size:26px;margin-bottom:5px}.input,textarea{width:100%;padding:12px 14px;color:var(--ink);background:#111b2e;border:1px solid #506481;border-radius:10px;resize:vertical}textarea{min-height:94px}.field{display:block;margin:12px 0}.field span{display:block;margin-bottom:6px;font-weight:650}.cluegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.clue{min-height:110px}.clue.revealed{background:#24463e;border-color:#659c8a}.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mint);margin-bottom:6px}.folder{display:grid;grid-template-columns:1fr 1fr;gap:10px}.folder .choice{min-height:100px}.teacher{margin-top:16px;border:1px dashed var(--purple);border-radius:12px;padding:14px;color:#e1d9ff;background:#302c49;font-size:14px}.teacher b{color:var(--purple)}.teacher p{margin:5px 0}.hint{font-size:13px;color:var(--muted)}.scoreline{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.scorecard{background:#21374a;padding:14px 20px;border-radius:12px;border:1px solid #46627b;flex:1;min-width:130px}.scorecard strong{display:block;font-size:28px;color:var(--mint)}.finish{padding:20px;background:linear-gradient(130deg,#1b4941,#343258);border:1px solid #65847f;border-radius:16px;margin-top:20px}.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:760px){.shell{padding:14px 12px 28px}.layout{grid-template-columns:1fr}.sidebar{position:static;padding:10px}.sidehead,.sidefoot{display:none}.nav{flex-direction:row;overflow:auto}.nav button{flex:none;min-width:105px;padding:8px}.nav small{display:none}.stage{min-height:0}.grid,.cluegrid,.folder{grid-template-columns:1fr 1fr}.stat{font-size:11px}}@media(max-width:430px){.grid,.cluegrid,.folder{grid-template-columns:1fr}.scene.withsignal{padding-right:18px}.signal{display:none}.controls{align-items:flex-start}.brand{font-size:14px}.stage h1{font-size:32px}}@media print{body{background:white;color:#111}.sidebar,.tools,.progress-wrap,.controls,.foot,.btn{display:none!important}.layout{display:block}.stage,.reading,.task,.scene,.choice,.talk,.person,.teacher,.scorecard,.finish{background:white!important;color:#111!important;box-shadow:none;border-color:#aaa}.stage{padding:10px}.stage p,.lead,.choice small,.hint,.vocab,.meta,.talk b{color:#333!important}textarea,.input{background:white;color:#111}.shell{padding:0}.teacher{display:none!important}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 85% 0%, #2a1f54 0%, transparent 42%),
+              radial-gradient(circle at 10% 80%, #12363e 0%, transparent 45%),
+              var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; transition: transform .15s, background .15s, border-color .15s, filter .15s; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+button:not(:disabled):hover { transform: translateY(-1px); }
 
-/* Visual identity · Spanish with Elkin Classroom */
-:root{--bg:#0d1020;--panel:#191d33;--panel2:#242a43;--ink:#f6f7ff;--muted:#aeb7d3;--line:#343c59;--mint:#83f7cf;--purple:#b8a6ff;--gold:#ffd58b;--shadow:0 18px 55px #080b2029}
-body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f5fa;color:#18213b;line-height:1.55}
-body.student-view{background:radial-gradient(ellipse at 80% 0,#32245f 0,transparent 40%),#0d1020;color:var(--ink)}
-.appbar{max-width:1280px;margin:auto;padding:20px 32px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #dfe3ef}.appbrand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:800;letter-spacing:-.035em}.appbrand svg{width:42px;height:42px;flex:none}.appbrand small{display:block;color:#747e98;font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}.appbadge{font-size:12px;font-weight:700;color:#6753c9;background:#ede9ff;padding:7px 12px;border-radius:99px;white-space:nowrap}.student-view .appbar{border-color:#282d48;color:#fff}.student-view .appbadge{color:#d5caff;background:#282345}.student-view .appbrand small{color:#aeb7d3}
-#remote{max-width:1280px;margin:28px auto 0;padding:0 32px}#remote .remote-panel{background:transparent;border:0;padding:0;margin:0;box-shadow:none}#remote .tag{color:#7159d3;font-size:11px;letter-spacing:.12em}#remote h2{font-size:clamp(24px,3.6vw,38px);letter-spacing:-.045em;line-height:1.15;color:inherit}#remote .live{color:#13785f}#remote .err{color:#b52a46}#remote .muted,#remote label{color:#69748d}#remote #remoteStatus{font-size:13px;font-weight:650;margin:8px 0 22px}#remote #remoteStatus.live:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#25ba8b;margin-right:8px;box-shadow:0 0 0 4px #25ba8b20}
-#remote .btn{background:white;color:#303952;border:1px solid #dce1ed;border-radius:12px;font-size:13px;padding:12px 17px;transition:transform .15s,box-shadow .15s}#remote .btn.primary{background:#694cdb;color:white;border-color:#694cdb;box-shadow:0 5px 15px #694cdb35}#remote .btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 5px 14px #18213b14}#remote input{background:#f8f9fd;color:#172139;border:1px solid #d8deeb;padding:13px;border-radius:10px;margin:7px 0 18px}#remote label{font-size:13px;font-weight:700}#remote #login,#remote #studentPanel{background:#fff;border:1px solid #e0e4ef;border-radius:24px;padding:clamp(20px,4vw,44px);box-shadow:var(--shadow);max-width:980px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:24px auto 50px}#remote #loginForm{min-width:0}#remote #loginForm .btn{width:100%;padding:14px} .welcome-art{min-height:275px;padding:30px;border-radius:18px;background:radial-gradient(circle at 80% 15%,#947cfb,transparent 46%),linear-gradient(145deg,#392b89,#181c47);color:white;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.welcome-art:after{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:25px 25px}.welcome-art svg{width:100%;max-height:128px;position:relative;z-index:1}.welcome-art strong{display:block;font-size:28px;line-height:1.08;letter-spacing:-.04em;position:relative;z-index:1}.welcome-art small{display:block;color:#e0dbff;position:relative;z-index:1;margin-top:9px}.welcome-kicker{font-size:10px;font-weight:800;letter-spacing:.15em;color:#c8bcff}
-.teacher-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 0}.teacher-intro .remote-row{margin:0!important}.teacher-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}.metric{background:white;border:1px solid #e1e5ef;border-radius:18px;padding:20px;box-shadow:0 4px 15px #18213b05}.metric .metric-icon{display:grid;place-items:center;background:#f0edff;color:#694cdb;width:40px;height:40px;border-radius:12px;margin-bottom:13px;font-size:22px}.metric strong{display:block;font-size:32px;line-height:1;letter-spacing:-.05em}.metric span:last-child{font-size:13px;color:#6b7590;font-weight:600}.desk-grid{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,2fr);gap:18px;align-items:start}.desk-card{background:white;border:1px solid #e0e4ef;padding:22px;border-radius:20px;min-width:0;box-shadow:0 4px 15px #18213b05}.desk-card h3{margin:0 0 5px;font-size:18px;letter-spacing:-.03em}.desk-card .sectionnote{color:#747e98;font-size:12px;margin:0 0 16px!important}.desk-card #currentRoom h2{font-size:23px}.desk-card #currentRoom hr{display:none}#remote #roomList{margin-top:14px}#remote .room{padding:7px 0;border-top:0}#remote .room .btn{width:100%;text-align:left;line-height:1.5;overflow-wrap:anywhere}#remote #roomState{display:inline-block;color:#14765d;background:#e5f8f0;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700}#remote #liveAnswers{margin-top:18px}#remote .rgrid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}#remote .answer{background:#f5f7fc;color:#222d47;border:1px solid #e6eaf3;padding:12px;border-radius:10px;margin:5px 0 14px;min-height:43px}#remote #deleteRoom{color:#ad3850}#emptyRoom{padding:40px 14px;text-align:center;color:#747e98;font-size:14px}#emptyRoom .empty-icon{display:grid;place-items:center;background:#f0edff;color:#7159d3;width:64px;height:64px;border-radius:20px;margin:0 auto 14px;font-size:30px}.privacy-note{margin:20px 0!important;color:#69748d;font-size:12px}
-.student-view #remote{max-width:1250px;margin-top:16px}.student-view #remote .tag{color:#c2afff}.student-view #remote .live{color:#83f7cf}.student-view #remote .err{color:#ffacb0}.student-view #remote .muted{color:#bfc6e2}.student-view #remote #studentPanel{background:#191d33;border-color:#343c59;color:#f6f7ff}.student-view #remote #studentPanel .btn{margin-top:18px;width:100%}.student-view #remote #remoteStatus{margin-bottom:10px}.student-view #remote h2{font-size:20px}.student-view #remote:has(#studentPanel[hidden]) .tag,.student-view #remote:has(#studentPanel[hidden]) #remoteTitle{display:none}.student-view #remote:has(#studentPanel[hidden]) #remoteStatus{margin:0 0 4px;text-align:right;font-size:12px}
-.shell{max-width:1280px;color:var(--ink);padding:22px 32px 45px}.shell .top{background:#191d33;border:1px solid #343c59;border-radius:20px;padding:15px 20px}.shell .mark{background:linear-gradient(135deg,#a891ff,#694cdb);color:#fff;border-radius:13px}.shell .brand{font-size:14px}.shell .btn{border-radius:12px}.shell .btn.primary{background:linear-gradient(135deg,#b6a1ff,#8263ee);color:#15122d;border-color:#b6a1ff;box-shadow:0 6px 16px #8f70fa30}.progress-wrap{background:#171b30;border:1px solid #343c59;padding:14px 18px;border-radius:15px;margin:14px 0}.progress{height:12px;background:#303650}.progress span{background:linear-gradient(90deg,#9477ff,#83f7cf)}.stat{font-weight:750}.layout{grid-template-columns:240px minmax(0,1fr);gap:20px}.sidebar,.stage{background:#191d33;border-color:#343c59;border-radius:22px}.sidebar{padding:18px}.nav{gap:8px}.nav button{padding:12px 10px;border-radius:12px}.nav button.active{background:#372d64;border-color:#8263ee;box-shadow:inset 3px 0 #b8a6ff}.nav button.active .num{background:#a891ff;color:#17132e}.stage{padding:clamp(18px,3vw,36px)}.mission-hero{position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 85% 20%,#6e54bf80,transparent 65%),linear-gradient(120deg,#25244a,#2a2450);padding:27px 32% 25px 26px;border:1px solid #6658a8;margin-bottom:24px;min-height:185px;isolation:isolate}.mission-hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:25px 25px;z-index:-1}.mission-hero .hero-art{position:absolute;right:10px;top:0;height:100%;width:32%;max-width:260px;display:grid;place-items:center;z-index:-1}.hero-art svg{width:100%;height:auto;max-height:180px}.mission-hero .meta{color:#9bf4d7;font-size:11px}.mission-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.06;margin:15px 0 10px}.mission-hero .lead{font-size:16px;color:#e1ddf8;margin-bottom:0}.scene{background:linear-gradient(120deg,#202c47,#183a40);border-color:#4b6879;border-radius:16px}.task,.reading{background:#20253c;border-color:#353f60;border-radius:18px;padding:20px}.choice{background:#252c46;border-color:#3d496c;border-radius:15px;padding:18px;transition:transform .15s,background .15s,border-color .15s}.choice:not(:disabled):hover{transform:translateY(-2px);background:#323958;filter:none}.choice.selected,.choice.correct,.choice.wrong{padding:17px}.choice .emoji{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#343458;font-size:27px;margin-bottom:10px}.choice.selected{background:#382f60;border-color:#ae98ff}.choice.correct,.clue.revealed{background:#1d423d;border-color:#83f7cf}.choice.wrong{background:#432d43}.talk{background:#302b43;border-radius:12px;border-left:4px solid #ffd58b;padding:16px 18px}.person{border-radius:15px;background:#262d46}.field textarea,.field input{border-radius:12px;border-color:#495574;background:#12182b}.field textarea:focus,.field input:focus{border-color:#a891ff}.stage .feedback{font-weight:600}.stage .tag{color:#9bf4d7}.stage .controls{border-color:#343c59}.finish{background:linear-gradient(135deg,#1c4e47,#382d69)}.foot{color:#aab3d0}
-@media(max-width:800px){.appbar{padding:15px 18px}#remote{padding:0 16px;margin-top:18px}.shell{padding:12px 14px 30px}.layout{grid-template-columns:1fr}.sidebar{padding:10px}.teacher-metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:24px}.desk-grid{grid-template-columns:1fr}.mission-hero{padding:20px 31% 20px 18px}.mission-hero .lead{font-size:14px}#remote #login,#remote #studentPanel{grid-template-columns:1fr;gap:20px}.welcome-art{min-height:190px}.welcome-art svg{max-height:100px}.welcome-art strong{font-size:23px}}@media(max-width:480px){.appbadge{font-size:10px;padding:5px 8px}.appbrand{font-size:13px}.appbrand svg{width:34px;height:34px}.metric .metric-icon{width:32px;height:32px;font-size:17px}.metric span:last-child{font-size:11px}.mission-hero{padding:18px;min-height:0}.mission-hero .hero-art{display:none}.mission-hero h1{font-size:32px}.desk-card{padding:15px}.teacher-intro .remote-row{gap:6px}.shell .top{padding:12px}.task,.reading{padding:14px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}@media print{.appbar,#remote,.hero-art{display:none!important}.mission-hero{background:white!important;color:#111;border-color:#aaa}.mission-hero .lead,.mission-hero .meta{color:#333!important}.shell{color:#111}}
+[hidden] { display: none !important; }
 
-@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar,.stage{min-width:0}.nav{max-width:100%;overflow-x:auto}.scene,.task,.reading,.choice{overflow-wrap:anywhere}.controls .right{min-width:0}}
-</style></head><body><script>if(new URLSearchParams(location.hash.slice(1)).has("s"))document.body.classList.add("student-view");</script><header class="appbar"><div class="appbrand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#694cdb"/><path d="M10 12h28v19H25l-8 7v-7h-7z" fill="#fff"/><path d="M17 20h14M17 25h9" stroke="#694cdb" stroke-width="2.8" stroke-linecap="round"/></svg><div>Spanish with Elkin<small>Classroom · aprende haciendo</small></div></div><span class="appbadge">Aula interactiva</span></header><section id="remote"><div class="remote-panel"><div class="tag">SPANISH WITH ELKIN · AULA EN DIRECTO</div><h2 id="remoteTitle">Conectando con el aula…</h2><p id="remoteStatus" role="status">Cargando Firebase. Se necesita conexión a internet.</p><div id="login" hidden><div class="welcome-art"><div class="welcome-kicker">ESPACIO DOCENTE</div><svg viewBox="0 0 220 140" aria-hidden="true"><rect x="37" y="21" width="146" height="91" rx="12" fill="#211d4c" stroke="#a99bff" stroke-width="3"/><rect x="47" y="31" width="126" height="70" rx="5" fill="#342b6c"/><path d="M65 83l22-23 15 12 24-27 29 37" fill="none" stroke="#83f7cf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="126" cy="45" r="5" fill="#ffdc91"/><path d="M28 112h164l-15 11H43z" fill="#a99bff"/><path d="M97 113h26" stroke="#33266d" stroke-width="3" stroke-linecap="round"/><circle cx="192" cy="24" r="9" fill="#83f7cf"/><path d="M188 24l3 3 5-6" fill="none" stroke="#201d4a" stroke-width="2" stroke-linecap="round"/></svg><div><strong>Tu clase empieza aquí.</strong><small>Crea una sala y acompaña a tu estudiante en directo.</small></div></div><form id="loginForm"><label>Correo del profesor<input id="email" type="email" autocomplete="username" required></label><label>Contraseña<input id="password" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Entrar como profesor</button></form></div><div id="teacherPanel" hidden><div class="teacher-intro"><div><strong>Tu espacio de trabajo</strong><div class="muted">Misión disponible · La última señal · B1</div></div><div class="remote-row"><button class="btn primary" id="createRoom">Crear sala privada</button><button class="btn" id="logout">Cerrar sesión</button><button class="btn" id="showLesson">Ver material del profesor</button></div></div><div class="teacher-metrics"><div class="metric"><span class="metric-icon" aria-hidden="true">◫</span><strong id="metricRooms">0</strong><span>Salas creadas</span></div><div class="metric"><span class="metric-icon" aria-hidden="true">◉</span><strong id="metricOpen">0</strong><span>Salas abiertas</span></div><div class="metric"><span class="metric-icon" aria-hidden="true">↗</span><strong id="metricJoined">0</strong><span>Salas con participante</span></div></div><div class="desk-grid"><section class="desk-card"><h3>Mis salas</h3><p class="sectionnote">Selecciona una sesión.</p><div id="roomList"></div></section><section class="desk-card"><div id="emptyRoom"><div class="empty-icon" aria-hidden="true">↗</div><strong>Tu próxima clase te espera</strong><p>Crea una sala privada para ver las respuestas aquí.</p></div><div id="currentRoom" hidden><hr><h2>Respuestas en directo</h2><p id="roomState"></p><div class="remote-row"><button class="btn" id="copyInvite">Copiar enlace del estudiante</button><button class="btn" id="closeRoom">Cerrar sala</button><button class="btn" id="deleteRoom">Borrar sala y respuestas</button></div><div id="liveAnswers"></div></div></section></div><p class="privacy-note">Cada sala admite un estudiante y vence después de 3 horas. Comparte el enlace solo con él. Usa un alias, no un nombre real.</p></div><div id="studentPanel" hidden><div class="welcome-art"><div class="welcome-kicker">MISIÓN 01 · EXPEDIENTE DIGITAL</div><svg viewBox="0 0 220 140" aria-hidden="true"><rect x="37" y="21" width="146" height="91" rx="12" fill="#211d4c" stroke="#a99bff" stroke-width="3"/><rect x="47" y="31" width="126" height="70" rx="5" fill="#342b6c"/><path d="M65 83l22-23 15 12 24-27 29 37" fill="none" stroke="#83f7cf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="126" cy="45" r="5" fill="#ffdc91"/><path d="M28 112h164l-15 11H43z" fill="#a99bff"/><path d="M97 113h26" stroke="#33266d" stroke-width="3" stroke-linecap="round"/><circle cx="192" cy="24" r="9" fill="#83f7cf"/><path d="M188 24l3 3 5-6" fill="none" stroke="#201d4a" stroke-width="2" stroke-linecap="round"/></svg><div><strong>La última señal</strong><small>8 misiones · 50 min · Nivel B1</small></div></div><div><h3>¿Aceptas el desafío?</h3><p class="muted">Escribe solo un nombre en clave y respuestas de la actividad. Tu profesor puede ver lo que escribes. No incluyas datos personales.</p><button class="btn primary" id="joinRoom">Entrar a la misión →</button></div></div></div></section><div class="shell" hidden><header class="top"><div class="brand"><div class="mark" aria-hidden="true">⌁</div><div>SPANISH WITH ELKIN<small>ARCHIVO DE MISIONES · ELE B1</small></div></div><div class="tools"><button class="btn small ghost" id="teacherBtn" aria-pressed="false">Guía del profesor</button><button class="btn small ghost" id="resetBtn">Reiniciar</button></div></header><div class="progress-wrap"><div class="stat" id="progressText">0/8 misiones</div><div class="progress" role="progressbar" aria-label="Misiones completadas" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progressBar"><span id="progressFill" style="width:0%"></span></div><div class="stat" id="points">0/10 puntos</div></div><div class="layout"><aside class="sidebar"><div class="sidehead">Tu expediente</div><nav class="nav" id="nav" aria-label="Misiones"></nav><div class="sidefoot">50 min · 8 misiones<br>Lee, escucha, deduce y habla.</div></aside><main class="stage" id="stage"></main></div><footer class="foot">Material original de práctica · La historia y sus personajes son ficticios · Modo remoto · requiere internet</footer></div>
+/* Appbar */
+.appbar {
+  max-width: 1280px;
+  margin: auto;
+  padding: 18px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.appbrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.appbrand svg { width: 40px; height: 40px; flex: none; }
+.appbrand small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.appbar-right { display: flex; align-items: center; gap: 10px; }
+.appbadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d7ccff;
+  background: #272146;
+  border: 1px solid #44387a;
+  padding: 6px 12px;
+  border-radius: 99px;
+}
+
+/* Buttons & Inputs */
+.btn {
+  background: var(--panel-soft);
+  color: var(--ink);
+  border: 1px solid #434f7d;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 16px;
+}
+.btn.primary {
+  background: linear-gradient(135deg, #b59fff, #7c5ce8);
+  color: #130f29;
+  border-color: #b59fff;
+  box-shadow: 0 6px 18px rgba(124, 92, 232, 0.28);
+}
+.btn.mint {
+  background: var(--mint);
+  color: #0d2b24;
+  border-color: var(--mint);
+}
+.btn.small { padding: 7px 12px; font-size: 13px; }
+.btn.ghost { background: transparent; border-color: var(--line); }
+.btn.danger { color: var(--bad); border-color: #6b3346; background: #2b1824; }
+
+.input, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: #0f1324;
+  border: 1px solid #414d7a;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+textarea { min-height: 110px; resize: vertical; }
+.field { display: block; margin: 14px 0; }
+.field span { display: block; font-size: 14px; font-weight: 700; color: #dbe2fa; }
+
+/* Remote / Teacher & Student Lobby */
+#remote { max-width: 1280px; margin: 22px auto 0; padding: 0 28px; }
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 6px;
+}
+#remoteTitle { font-size: clamp(22px, 3vw, 32px); margin: 4px 0; letter-spacing: -0.03em; }
+#remoteStatus { font-size: 13px; font-weight: 600; margin: 4px 0 18px; }
+#remoteStatus.live { color: var(--mint); }
+#remoteStatus.live::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  margin-right: 8px;
+  box-shadow: 0 0 0 4px rgba(126, 247, 206, 0.18);
+}
+#remoteStatus.err { color: var(--bad); }
+
+.auth-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(20px, 4vw, 40px);
+  box-shadow: var(--shadow);
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  margin: 20px auto 48px;
+}
+.welcome-art {
+  min-height: 260px;
+  padding: 28px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 80% 15%, #7c5ce8, transparent 50%),
+              linear-gradient(145deg, #2b2166, #13173a);
+  border: 1px solid #52439c;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-art svg { width: 100%; max-height: 120px; }
+.welcome-art strong { display: block; font-size: 26px; line-height: 1.1; letter-spacing: -0.03em; }
+.welcome-art small { display: block; color: #dcd6ff; margin-top: 8px; }
+
+/* Teacher Dashboard (Unified Dark Theme) */
+.teacher-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 18px 22px;
+  border-radius: 18px;
+}
+.remote-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.teacher-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0;
+}
+.metric {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+.metric .metric-icon {
+  display: grid;
+  place-items: center;
+  background: #28224a;
+  color: var(--purple);
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+.metric strong { display: block; font-size: 30px; line-height: 1; }
+.metric span:last-child { font-size: 13px; color: var(--muted); }
+
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) minmax(0, 2fr);
+  gap: 18px;
+  align-items: start;
+}
+.desk-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 22px;
+  border-radius: 20px;
+}
+.desk-card h3 { margin: 0 0 4px; font-size: 18px; }
+.sectionnote { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.room { margin-bottom: 8px; }
+.room .btn { width: 100%; text-align: left; }
+#roomState {
+  display: inline-block;
+  color: var(--mint);
+  background: var(--mint-dim);
+  border: 1px solid #2e6e60;
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.rgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.answer {
+  background: #0f1324;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 4px 0 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.muted { color: var(--muted); font-size: 13px; }
+#emptyRoom { padding: 40px 14px; text-align: center; color: var(--muted); }
+.empty-icon {
+  display: grid; place-items: center;
+  background: #28224a; color: var(--purple);
+  width: 60px; height: 60px; border-radius: 18px;
+  margin: 0 auto 12px; font-size: 28px;
+}
+.preview-banner {
+  background: #2c2254;
+  border: 1px solid var(--purple);
+  color: #e8e0ff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  margin: 20px auto 0;
+  max-width: 1280px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Main Mission Shell */
+.shell { max-width: 1280px; margin: auto; padding: 20px 28px 48px; }
+.shell .top {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; gap: 12px; align-items: center; font-weight: 800; font-size: 14px; }
+.mark {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a891ff, #684ad8);
+  color: #fff;
+  display: grid; place-items: center;
+  font-size: 22px;
+}
+.brand small { display: block; font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.progress-wrap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  border-radius: 14px;
+  margin: 14px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.progress { height: 10px; border-radius: 99px; background: #293152; flex: 1; overflow: hidden; }
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--purple), var(--mint)); transition: width .35s ease; }
+.stat { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+.layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 20px; }
+.sidebar, .stage {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.sidebar { padding: 16px; align-self: start; position: sticky; top: 14px; }
+.sidehead { font-size: 11px; text-transform: uppercase; letter-spacing: 0.13em; color: var(--muted); margin: 2px 6px 10px; font-weight: 700; }
+.nav { display: flex; flex-direction: column; gap: 6px; }
+.nav button {
+  display: flex; text-align: left; align-items: center; gap: 10px;
+  background: transparent; border: 1px solid transparent;
+  color: var(--muted); border-radius: 12px; padding: 10px;
+}
+.nav button.active { background: #2d2554; color: var(--ink); border-color: #7c5ce8; box-shadow: inset 3px 0 var(--purple); }
+.nav button.done .num { background: var(--mint); color: #0e2e27; }
+.num {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 8px; background: #242b4a; flex: none;
+  font-weight: 800; font-size: 12px;
+}
+.nav b { display: block; font-size: 13px; }
+.nav small { font-size: 11px; }
+.sidefoot { border-top: 1px solid var(--line); margin-top: 14px; padding: 12px 6px 0; color: var(--muted); font-size: 12px; }
+
+.stage { padding: clamp(20px, 3vw, 36px); min-height: 600px; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Mission Hero */
+.mission-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 85% 20%, rgba(124, 92, 232, 0.45), transparent 65%),
+              linear-gradient(125deg, #222046, #26214d);
+  padding: 24px 30% 24px 24px;
+  border: 1px solid #594b96;
+  margin-bottom: 24px;
+  isolation: isolate;
+}
+.mission-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 24px 24px; z-index: -1;
+}
+.mission-hero .hero-art {
+  position: absolute; right: 12px; top: 0; height: 100%; width: 30%; max-width: 240px;
+  display: grid; place-items: center; z-index: -1;
+}
+.hero-art svg { width: 100%; height: auto; max-height: 165px; }
+.meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mint); }
+.pill { border: 1px solid #596794; padding: 2px 9px; border-radius: 99px; color: #d6def7; letter-spacing: 0; text-transform: none; }
+.stage h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -0.035em; margin: 12px 0 8px; }
+.stage h2 { font-size: 19px; margin: 24px 0 10px; }
+.lead { font-size: 16px; color: #dfdcf7; margin: 0; max-width: 65ch; }
+
+/* Diegetic UI Components */
+.scene {
+  background: linear-gradient(125deg, #1d2945, #16373d);
+  border: 1px solid #446275;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 18px 0;
+  position: relative;
+}
+.scene h2 { margin: 0 0 6px; font-size: 18px; }
+.scene p { margin: 0; }
+
+/* Chat UI (Mission 2) */
+.chat-window {
+  background: #0e1222;
+  border: 1px solid #354069;
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+.chat-header {
+  background: #1b223d;
+  padding: 12px 16px;
+  border-bottom: 1px solid #2e385c;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.chat-header span { color: var(--mint); font-size: 12px; }
+.chat-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.msg {
+  max-width: 85%;
+  padding: 12px 15px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  position: relative;
+}
+.msg.nora { background: #222b4a; border-bottom-left-radius: 4px; align-self: flex-start; border: 1px solid #394675; }
+.msg.leo { background: #1c333a; border-bottom-right-radius: 4px; align-self: flex-end; border: 1px solid #2e5963; }
+.msg.sys { align-self: center; background: #2b2136; color: var(--gold); font-size: 12px; padding: 6px 14px; border-radius: 99px; border: 1px solid #59416e; }
+.msg-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; font-weight: 800; margin-bottom: 4px; opacity: 0.85; }
+.msg.nora .msg-meta { color: var(--purple); }
+.msg.leo .msg-meta { color: var(--mint); }
+
+/* Choices & Quizzes */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.choice {
+  width: 100%; text-align: left; padding: 16px;
+  background: var(--panel-alt); color: var(--ink);
+  border: 1px solid #3b4670; border-radius: 15px;
+  display: block; line-height: 1.4;
+}
+.choice:not(:disabled):hover { background: #283054; border-color: #6c7cb8; }
+.choice b { display: block; font-size: 16px; margin-bottom: 4px; }
+.choice small { color: var(--muted); font-size: 13px; display: block; }
+.choice .emoji {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: #2c355c; font-size: 24px; margin-bottom: 8px;
+}
+.choice.selected { border: 2px solid var(--purple); background: #2f2857; padding: 15px; }
+.choice.correct { border: 2px solid var(--mint); background: var(--mint-dim); padding: 15px; }
+.choice.wrong { border: 2px solid var(--bad); background: var(--bad-dim); padding: 15px; animation: shake .3s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+.task {
+  margin: 20px 0;
+  padding: 20px;
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.task h3 { margin: 0 0 12px; font-size: 16px; }
+.feedback { min-height: 24px; font-size: 14px; font-weight: 600; margin: 12px 0 0; color: var(--muted); }
+.feedback.good { color: var(--mint); }
+.feedback.bad { color: var(--bad); }
+
+/* Drag & Drop Timeline (Mission 3) */
+.lineitem {
+  display: flex; gap: 10px; align-items: center;
+  padding: 12px 14px; border: 1px solid #414d7a;
+  border-radius: 12px; background: #14192e; margin: 8px 0;
+  cursor: grab; user-select: none;
+}
+.lineitem:active { cursor: grabbing; }
+.lineitem.dragging { opacity: 0.45; border-style: dashed; border-color: var(--mint); }
+.lineitem .drag-handle { color: var(--muted); font-size: 16px; cursor: grab; }
+.lineitem .order { font-weight: 900; color: var(--purple); min-width: 22px; }
+.lineitem .txt { flex: 1; font-size: 15px; }
+.move { display: flex; gap: 4px; }
+.move button {
+  border: 1px solid #485687; background: #222b4a; color: var(--ink);
+  border-radius: 8px; width: 32px; height: 32px; font-size: 16px;
+}
+
+/* Audio Cards (Mission 4) */
+.person {
+  padding: 18px;
+  background: var(--panel-alt);
+  border: 1px solid #3c4770;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.person-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.person .avatar {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: #2b355c; display: grid; place-items: center; font-size: 24px;
+}
+.person h3 { margin: 0; font-size: 17px; }
+.person small { color: var(--muted); font-size: 12px; display: block; }
+.wave { display: inline-flex; gap: 3px; align-items: center; height: 14px; margin-left: 6px; }
+.wave i { display: block; width: 3px; height: 6px; background: var(--mint); border-radius: 2px; animation: wave 0.6s infinite alternate; }
+.wave i:nth-child(2) { animation-delay: 0.2s; }
+.wave i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes wave { from { height: 4px; } to { height: 14px; } }
+.transcript-box {
+  margin-top: 12px; padding: 12px; background: #101526;
+  border-radius: 10px; border: 1px solid #303a5e; font-size: 14px; color: #dbe2fa;
+}
+
+/* Terminal / Secret Panel (Mission 5) */
+.terminal {
+  background: #0a0d17;
+  border: 1px solid #36495e;
+  border-radius: 16px;
+  padding: 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  margin: 18px 0;
+}
+.terminal-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #233040; padding-bottom: 10px; margin-bottom: 14px;
+  font-size: 12px; color: var(--mint);
+}
+.cluegrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.clue { min-height: 115px; font-family: inherit; }
+.clue.revealed { background: #122e2b; border-color: var(--mint); }
+.role-bonus {
+  margin-top: 14px; padding: 14px;
+  background: #231c42; border: 1px dashed var(--purple);
+  border-radius: 12px; font-family: Inter, sans-serif; font-size: 14px;
+}
+
+/* File Explorer (Mission 6) */
+.explorer {
+  background: #101426;
+  border: 1px solid #3a4670;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+.explorer-bar {
+  background: #1b223d; padding: 10px 16px;
+  border-bottom: 1px solid #303a5e;
+  font-family: monospace; font-size: 13px; color: var(--muted);
+}
+.explorer-body { padding: 16px; }
+
+/* Pedagogical Scaffolding & Talk */
+.talk {
+  border-left: 4px solid var(--gold);
+  padding: 15px 18px;
+  background: #2b253b;
+  border-radius: 0 14px 14px 0;
+  margin: 22px 0;
+  color: #f7ebd7;
+}
+.talk b { color: var(--gold); display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.talk p { margin: 0; }
+
+.scaffolding {
+  background: #1b213b;
+  border: 1px solid #3c4875;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.scaffolding summary { cursor: pointer; font-weight: 700; color: var(--purple); }
+.scaffolding-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+.scaffolding-col { background: #12172b; padding: 10px 12px; border-radius: 8px; border: 1px solid #2b3559; }
+.scaffolding-col strong { display: block; color: var(--mint); font-size: 12px; text-transform: uppercase; margin-bottom: 4px; }
+.scaffolding-col ul { margin: 0; padding-left: 16px; color: #d6def7; font-size: 13px; }
+
+.teacher {
+  margin-top: 18px;
+  border: 1px dashed var(--purple);
+  border-radius: 14px;
+  padding: 15px;
+  color: #e6deff;
+  background: #282145;
+  font-size: 14px;
+}
+.teacher b { color: var(--purple); display: block; margin-bottom: 4px; }
+.teacher p { margin: 4px 0; }
+
+/* Checklist & Finish Badge */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.checklist label { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; color: #dce3fa; }
+.checklist input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--mint); }
+
+.finish {
+  padding: 24px;
+  background: linear-gradient(135deg, #17453f, #2f255e);
+  border: 1px solid #59857d;
+  border-radius: 18px;
+  margin-top: 22px;
+}
+.badge-preview {
+  background: #0e1324;
+  border: 2px solid var(--mint);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.scoreline { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+.scorecard { background: rgba(15, 20, 38, 0.7); padding: 12px 18px; border-radius: 12px; border: 1px solid #48697a; flex: 1; min-width: 120px; }
+.scorecard strong { display: block; font-size: 26px; color: var(--mint); }
+
+.controls {
+  display: flex; justify-content: space-between; gap: 10px; align-items: center;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line);
+}
+.foot { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
+
+/* Notebook Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(6, 9, 20, 0.78);
+  display: grid; place-items: center; padding: 16px; z-index: 100;
+}
+.modal-card {
+  background: var(--panel); border: 1px solid var(--purple);
+  border-radius: 20px; max-width: 520px; width: 100%;
+  padding: 24px; box-shadow: var(--shadow);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-head h3 { margin: 0; }
+
+/* Responsive */
+@media (max-width: 820px) {
+  .appbar, #remote, .shell { padding-left: 16px; padding-right: 16px; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; padding: 10px; }
+  .sidehead, .sidefoot { display: none; }
+  .nav { flex-direction: row; overflow-x: auto; }
+  .nav button { flex: none; min-width: 115px; padding: 8px; }
+  .nav small { display: none; }
+  .desk-grid, .auth-card { grid-template-columns: 1fr; }
+  .mission-hero { padding: 20px; }
+  .mission-hero .hero-art { display: none; }
+}
+@media (max-width: 520px) {
+  .grid, .cluegrid { grid-template-columns: 1fr; }
+  .teacher-metrics { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+@media print {
+  body { background: #fff; color: #111; }
+  .appbar, #remote, .sidebar, .tools, .progress-wrap, .controls, .foot, .btn, .hero-art, .teacher { display: none !important; }
+  .layout { display: block; }
+  .stage, .task, .scene, .choice, .talk, .person, .finish, .badge-preview {
+    background: #fff !important; color: #111 !important; border-color: #999 !important; box-shadow: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbrand">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="15" fill="#684ad8"/>
+      <path d="M10 12h28v19H25l-8 7v-7h-7z" fill="#fff"/>
+      <path d="M17 20h14M17 25h9" stroke="#684ad8" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
+    <div>Spanish with Elkin<small>Classroom · Expediente Interactivo B1</small></div>
+  </div>
+  <div class="appbar-right">
+    <button class="btn small ghost" id="soundToggle" aria-pressed="true" title="Activar o silenciar efectos de sonido">🔊 Sonido</button>
+    <span class="appbadge">Nivel B1 · 50 min</span>
+  </div>
+</header>
+
+<section id="remote">
+  <div class="tag">SPANISH WITH ELKIN · AULA EN DIRECTO</div>
+  <h2 id="remoteTitle">Conectando con el aula…</h2>
+  <p id="remoteStatus" role="status">Cargando Firebase. Se necesita conexión a internet.</p>
+
+  <div id="login" class="auth-card" hidden>
+    <div class="welcome-art">
+      <div class="tag">ESPACIO DOCENTE</div>
+      <svg viewBox="0 0 220 140" aria-hidden="true">
+        <rect x="37" y="21" width="146" height="91" rx="12" fill="#211d4c" stroke="#a99bff" stroke-width="3"/>
+        <rect x="47" y="31" width="126" height="70" rx="5" fill="#342b6c"/>
+        <path d="M65 83l22-23 15 12 24-27 29 37" fill="none" stroke="#83f7cf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="126" cy="45" r="5" fill="#ffdc91"/>
+      </svg>
+      <div>
+        <strong>Tu clase empieza aquí.</strong>
+        <small>Crea una sala privada y supervisa las deducciones de tu estudiante en tiempo real.</small>
+      </div>
+    </div>
+    <form id="loginForm">
+      <label class="field"><span>Correo del profesor</span><input class="input" id="email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>Contraseña</span><input class="input" id="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" style="width:100%;margin-top:10px" type="submit">Entrar como profesor</button>
+    </form>
+  </div>
+
+  <div id="teacherPanel" hidden>
+    <div class="teacher-intro">
+      <div>
+        <strong>Panel de Control Docente</strong>
+        <div class="muted">Actividad: La última señal · Contraste de pasados e hipótesis (B1)</div>
+      </div>
+      <div class="remote-row" style="margin:0">
+        <button class="btn primary" id="createRoom">+ Crear sala privada</button>
+        <button class="btn" id="showLesson">Previsualizar actividad</button>
+        <button class="btn ghost" id="logout">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="teacher-metrics">
+      <div class="metric"><span class="metric-icon" aria-hidden="true">◫</span><strong id="metricRooms">0</strong><span>Salas creadas</span></div>
+      <div class="metric"><span class="metric-icon" aria-hidden="true">◉</span><strong id="metricOpen">0</strong><span>Salas abiertas</span></div>
+      <div class="metric"><span class="metric-icon" aria-hidden="true">↗</span><strong id="metricJoined">0</strong><span>Con estudiante activo</span></div>
+    </div>
+
+    <div class="desk-grid">
+      <section class="desk-card">
+        <h3>Mis salas</h3>
+        <p class="sectionnote">Selecciona una sesión para ver el progreso.</p>
+        <div id="roomList"></div>
+      </section>
+      <section class="desk-card">
+        <div id="emptyRoom">
+          <div class="empty-icon" aria-hidden="true">↗</div>
+          <strong>Tu próxima clase te espera</strong>
+          <p class="muted">Crea una sala privada y comparte el enlace con tu estudiante.</p>
+        </div>
+        <div id="currentRoom" hidden>
+          <h3>Respuestas en directo</h3>
+          <p id="roomState"></p>
+          <div class="remote-row">
+            <button class="btn mint" id="copyInvite">Copiar enlace del estudiante</button>
+            <button class="btn" id="closeRoom">Cerrar sala</button>
+            <button class="btn danger" id="deleteRoom">Borrar sala</button>
+          </div>
+          <div id="liveAnswers"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="studentPanel" class="auth-card" hidden>
+    <div class="welcome-art">
+      <div class="tag">EXPEDIENTE #01 · NIVEL B1</div>
+      <svg viewBox="0 0 220 140" aria-hidden="true">
+        <rect x="37" y="21" width="146" height="91" rx="12" fill="#211d4c" stroke="#a99bff" stroke-width="3"/>
+        <rect x="47" y="31" width="126" height="70" rx="5" fill="#342b6c"/>
+        <path d="M65 83l22-23 15 12 24-27 29 37" fill="none" stroke="#83f7cf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="126" cy="45" r="5" fill="#ffdc91"/>
+      </svg>
+      <div>
+        <strong>La última señal</strong>
+        <small>8 fases · 50 minutos · Comprensión, deducción y debate</small>
+      </div>
+    </div>
+    <div>
+      <h3>¿Aceptas la investigación?</h3>
+      <p class="muted">Tus decisiones y respuestas se sincronizarán en directo con tu profesor. Usa solo un nombre en clave; no escribas datos personales reales.</p>
+      <button class="btn primary" style="width:100%;margin-top:16px" id="joinRoom">Abrir expediente de misión →</button>
+    </div>
+  </div>
+</section>
+
+<div id="previewBanner" class="preview-banner" hidden>
+  <span>👁️ MODO VISTA PREVIA DOCENTE — Las guías didácticas están visibles en cada fase.</span>
+  <button class="btn small" id="hideLessonBtn">Cerrar vista previa</button>
+</div>
+
+<div class="shell" hidden>
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">⌁</div>
+      <div>LA ÚLTIMA SEÑAL<small>EXPEDIENTE DE INVESTIGACIÓN · ELE B1</small></div>
+    </div>
+    <div class="tools">
+      <button class="btn small" id="notebookBtn">📓 Libreta de pistas (<span id="clueCountBadge">0</span>)</button>
+      <button class="btn small ghost" id="teacherBtn" aria-pressed="false">Guía del profesor</button>
+      <button class="btn small ghost" id="resetBtn">Reiniciar</button>
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="stat" id="progressText">0/8 fases</div>
+    <div class="progress" role="progressbar" aria-label="Fases completadas" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progressBar">
+      <span id="progressFill" style="width:0%"></span>
+    </div>
+    <div class="stat" id="points">0/12 puntos</div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidehead">Fases del caso</div>
+      <nav class="nav" id="nav" aria-label="Fases"></nav>
+      <div class="sidefoot">50 min · Nivel B1<br>Analiza, contrasta pasados y argumenta.</div>
+    </aside>
+    <main class="stage" id="stage"></main>
+  </div>
+
+  <footer class="foot">Spanish with Elkin · Material original B1 · Sincronización en tiempo real</footer>
+</div>
+
+<!-- Libreta de pistas flotante -->
+<div id="notebookModal" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="nbTitle">
+    <div class="modal-head">
+      <h3 id="nbTitle">📓 Libreta de Pistas Recopiladas</h3>
+      <button class="btn small ghost" id="closeNotebook">✕</button>
+    </div>
+    <p class="muted">Consulta aquí los datos técnicos verificados durante tu investigación sin perder tu progreso actual.</p>
+    <div id="notebookContent" style="margin-top:12px"></div>
+  </div>
+</div>
+
 <script>
 'use strict';
-const missionArt=['▣','✉','◷','♫','⌕','▤','⇄','✓'];
-function heroArt(i){return `<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 220 180"><circle cx="110" cy="90" r="71" fill="#b7a3ff" opacity=".09"/><circle cx="110" cy="90" r="60" fill="none" stroke="#ad98ff" stroke-dasharray="4 9" opacity=".5"/><g transform="rotate(-9 110 90)"><rect x="61" y="41" width="98" height="98" rx="24" fill="#25234c" stroke="#b5a0ff" stroke-width="2"/><text x="110" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="62" font-weight="700" fill="#93f3d1">${missionArt[i]}</text></g><circle cx="175" cy="40" r="7" fill="#83f7cf"/><circle cx="45" cy="132" r="5" fill="#ffd58b"/><path d="M188 109v16m-8-8h16M32 47v12m-6-6h12" stroke="#c5b6ff" stroke-width="2" stroke-linecap="round"/></svg></div>`;}
-const missions=[['La alerta',5,'Entrada'],['El mensaje',7,'Lectura'],['La cronología',6,'Pasado'],['Tres versiones',6,'Escucha'],['El panel secreto',6,'Deducción'],['La carpeta correcta',6,'Lógica'],['La decisión',6,'Conversación'],['Informe final',8,'Producción']];
-const key='ultima-senal-b1-v1';
-const fresh=()=>({page:0,done:[],scores:{},answers:{},order:[2,0,3,1],clues:[],teacher:false});
-let S=fresh();
-const $=s=>document.querySelector(s);const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){if(window.remoteSave)window.remoteSave(JSON.stringify({...S,teacher:false}));}
-function score(){return Object.values(S.scores).reduce((a,b)=>a+b,0)}
-function updateChrome(){ $('#progressText').textContent=`${S.done.length}/8 misiones`;$('#points').textContent=`${score()}/10 puntos`;$('#progressFill').style.width=`${S.done.length/8*100}%`;$('#progressBar').setAttribute('aria-valuenow',S.done.length);$('#teacherBtn').setAttribute('aria-pressed',String(S.teacher));$('#teacherBtn').textContent=S.teacher?'Ocultar guía':'Guía del profesor';$('#nav').innerHTML=missions.map((m,i)=>`<button type="button" class="${S.page===i?'active ':''}${S.done.includes(i)?'done':''}" data-page="${i}" ${S.page===i?'aria-current="step"':''}><span class="num">${S.done.includes(i)?'✓':String(i+1).padStart(2,'0')}</span><span><b>${m[0]}</b><small>${m[1]} min</small></span></button>`).join('');}
-const talk=t=>`<div class="talk"><b>🎙 Habla con tu profesor</b><p>${t}</p></div>`;
-const guide=t=>S.teacher?`<div class="teacher"><b>Guía docente · solo para el profesor</b><p>${t}</p></div>`:'';
-const field=(id,label,placeholder='Escribe aquí…')=>`<label class="field"><span>${label}</span><textarea maxlength="5000" data-field="${id}" placeholder="${placeholder}">${esc(S.answers[id])}</textarea></label>`;
-function opts(id,arr,correct=null){return `<div class="grid">${arr.map((v,i)=>{let sel=S.answers[id]===i,checked=S.answers[id+'_checked']===true;return `<button type="button" data-choice="${id}" data-index="${i}" aria-pressed="${sel}" class="choice ${sel?(checked&&correct!==null?(i===correct?'correct':'wrong'):'selected'):''}">${v[0]?`<span class="emoji" aria-hidden="true">${v[0]}</span>`:''}<b>${v[1]}</b>${v[2]?`<small>${v[2]}</small>`:''}</button>`}).join('')}</div>`}
-function quiz(id,question,arr,correct,success,retry){let checked=S.answers[id+'_checked']===true;let good=S.answers[id]===correct;return `<div class="task"><h3>${question}</h3>${opts(id,arr,correct)}<button class="btn small" style="margin-top:12px" data-check="${id}" data-correct="${correct}" data-points="1">Comprobar</button><div class="feedback ${checked?(good?'good':'bad'):''}" role="status">${checked?(good?'✓ '+success:'↻ '+retry):'Selecciona una opción y comprueba.'}</div></div>`}
-const timeline=['La demostración funcionaba normalmente.','La conexión se interrumpió.','El sistema guardó una copia local.','Leo conectó una memoria con música.'];
-const clues=[['📡','Registro de conexión','16:05 · Sin conexión a internet.'],['💾','Registro automático','16:06 · Copia del juego guardada en el equipo. Tamaño: 240 MB.'],['🎵','Memoria USB','16:08 · Solo contiene archivos de música.'],['🖥️','Pantalla principal','16:10 · No se puede cargar la versión en línea.']];
-const scripts=['Nora: A las cuatro estaba probando el juego y todo funcionaba bien. Unos minutos después, la conexión se cayó. Yo no toqué ningún archivo.','Leo: A las cuatro y ocho conecté mi memoria USB. Solo quería poner música para la presentación. No copié ni borré el juego.','Mara: Cuando vi que la pantalla no cargaba, revisé el registro. El sistema había guardado una copia en el equipo. No sé exactamente en qué carpeta.'];
-function render(){updateChrome();const i=S.page;let body='';let title='';let lead='';
-if(i===0){title='La última señal';lead='Un videojuego está a punto de estrenarse. De repente, desaparece de la pantalla. Tienes 50 minutos para resolver el misterio.';body=`<div class="scene withsignal"><div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="tag">MENSAJE URGENTE · 16:10</div><h2>¡El juego no aparece!</h2><p>En la feria tecnológica del colegio, tres estudiantes preparan el estreno de <em>Isla Pixel</em>. La pantalla se queda en blanco justo antes de la presentación. ¿Es un error técnico o alguien ha movido el archivo?</p></div><h2>Elige tu papel en la misión</h2>${opts('role',[['🔍','Detective','Me gusta encontrar pistas.'],['🎮','Gamer','Quiero recuperar el juego.'],['🧩','Estratega','Prefiero pensar antes de actuar.'],['🎙️','Reportero','Quiero entrevistar a los testigos.']])}<label class="field"><span>Tu nombre en clave</span><input class="input" data-field="alias" value="${esc(S.answers.alias)}" placeholder="Ej.: Pixel 13" maxlength="40"></label>${talk('¿Qué videojuego inventarías? ¿Qué harías si tu proyecto desapareciera antes de una presentación?')}${guide('5 min. Activa conocimientos previos. No exijas el imperfecto de subjuntivo: acepta «primero busco…» o «buscaría…». La elección del papel es narrativa, no cambia las pistas.')}`}
-if(i===1){title='El mensaje de Nora';lead='Lee el chat y descubre qué sabemos realmente.';body=`<div class="reading"><div class="tag">CHAT DEL EQUIPO · 16:12</div><p><b>Nora:</b> A las cuatro, el juego funcionaba perfectamente. Estábamos preparando la presentación cuando, de repente, se cayó la conexión a internet.</p><p><b>Nora:</b> Después, la pantalla se quedó en blanco. Leo conectó una memoria USB para poner música, pero no vi que tocara el juego.</p><p><b>Nora:</b> Mara cree que el sistema guardó una copia en el ordenador. Tenemos que encontrarla antes de que empiece la presentación.</p><div class="vocab"><strong>Se cayó la conexión:</strong> dejó de funcionar. · <strong>Copia:</strong> versión guardada de un archivo.</div></div>${quiz('q1','1. ¿Qué estaban haciendo cuando falló internet?',[['','Preparaban la presentación'],['','Jugaban desde casa'],['','Borraban archivos'],['','Escuchaban un concierto']],0,'Estaban preparando la presentación.','Vuelve a leer el primer mensaje.')}${quiz('q2','2. ¿Qué sabemos sobre Leo?',[['','Borró el juego'],['','Desconectó internet'],['','Conectó una memoria USB'],['','Encontró la copia']],2,'Eso es un hecho; no sabemos que haya borrado nada.','Distingue lo que Nora vio de lo que imaginas.')}${talk('¿Cuál es tu primera hipótesis? Explícala con «Creo que… porque…».')}${guide('7 min. Pide leer en voz alta por turnos. Pregunta qué diferencia hay entre un hecho y una sospecha. Respuestas: 1 y 3.')}`}
-if(i===2){title='Reconstruye la cronología';lead='Coloca los acontecimientos en el orden correcto. Después, cuenta lo sucedido como si estuvieras allí.';body=`<div class="task"><h3>Ordena los cuatro acontecimientos con las flechas.</h3>${S.order.map((n,j)=>`<div class="lineitem"><span class="order">${j+1}</span><span class="txt">${timeline[n]}</span><span class="move"><button aria-label="Subir acontecimiento ${j+1}" data-move="${j}" data-dir="-1" ${j===0?'disabled':''}>↑</button><button aria-label="Bajar acontecimiento ${j+1}" data-move="${j}" data-dir="1" ${j===3?'disabled':''}>↓</button></span></div>`).join('')}<button class="btn small" data-ordercheck>Comprobar orden</button><div class="feedback ${S.answers.order_checked?(S.order.join()==='0,1,2,3'?'good':'bad'):''}" role="status">${S.answers.order_checked?(S.order.join()==='0,1,2,3'?'✓ Orden correcto: 16:00 → 16:05 → 16:06 → 16:08.':'↻ La copia automática se guardó después de perder la conexión y antes de que Leo conectara su memoria.'):'Pista: el registro indica que la copia se guardó antes de conectar la memoria.'}</div></div>${quiz('q3','Completa: «El juego ___ bien cuando la conexión se cayó».',[['','funcionó'],['','funcionaba']],1,'El imperfecto describe lo que ocurría en ese momento.','Buscamos una acción que estaba en curso cuando ocurrió otra.')}${talk('Cuenta los cuatro hechos usando primero, después, entonces y al final.')}${guide('6 min. Orden 1-2-3-4. Contrasta «funcionaba» (situación) con «se cayó» (hecho). Acepta distintas narraciones correctas.')}`}
-if(i===3){title='Tres versiones';lead='Escucha las declaraciones. ¿Coinciden los testimonios?';body=`<div class="grid">${['Nora','Leo','Mara'].map((n,j)=>`<div class="person"><div class="avatar">${['👩‍💻','🎧','🛠️'][j]}</div><h3>${n}</h3><button class="btn small" data-speak="${j}">▶ Escuchar</button> <button class="btn small ghost" data-transcript="${j}">${S.answers['trans'+j]?'Ocultar texto':'Leer texto'}</button><p style="margin-top:10px" ${S.answers['trans'+j]?'':'hidden'}>${scripts[j]}</p></div>`).join('')}</div><p class="hint" id="audioHint" role="status">Audio con la voz del navegador. Si no hay voz disponible, el profesor puede leer las declaraciones.</p>${quiz('q4','¿Quién encontró información sobre la copia?',[['','Nora'],['','Leo'],['','Mara']],2,'Mara revisó el registro.','Escucha de nuevo el testimonio de Mara.')}${quiz('q5','¿Qué quería hacer Leo con la memoria USB?',[['','Borrar el juego'],['','Poner música'],['','Reparar la conexión']],1,'La música era su objetivo.','Escucha qué dice Leo después de «solo quería».')}${talk('Imagina que puedes hacerle una pregunta más a cada persona. ¿Qué preguntarías para aclarar el misterio?')}${guide('6 min. Mejor: leer las declaraciones sin mostrar el texto, una o dos veces. Si el sistema de voz no funciona, usa los textos. Respuestas: Mara, poner música.')}`}
-if(i===4){title='El panel secreto';lead='Abre las cuatro pistas del registro y decide qué explicación tiene más sentido.';body=`<div class="cluegrid">${clues.map((c,j)=>{let open=S.clues.includes(j);return `<button class="choice clue ${open?'revealed':''}" data-clue="${j}" aria-expanded="${open}"><span class="emoji" aria-hidden="true">${c[0]}</span><b>${c[1]}</b><small>${open?c[2]:'Pulsa para investigar'}</small></button>`}).join('')}</div><p class="hint">Pistas abiertas: ${S.clues.length}/4</p>${quiz('q6','¿Cuál es la explicación mejor apoyada por las pistas?',[['','Leo robó el juego'],['','El juego dejó de verse por la falta de conexión'],['','Mara borró la copia'],['','El videojuego nunca existió']],1,'La copia local y el fallo de conexión explican la pantalla en blanco.','Compara la hora del fallo con la hora de la copia y el contenido de la memoria.')}${talk('¿Por qué no sería justo acusar a Leo? ¿Qué prueba necesitarías antes de acusar a alguien?')}${guide('6 min. Pide justificar con al menos dos pistas. La conexión cayó a las 16:05; la copia es de las 16:06; la memoria de Leo solo tenía música.')}`}
-if(i===5){title='Encuentra el archivo';lead='Hay cuatro carpetas en el equipo. Solo una coincide con la copia del registro.';body=`<div class="scene"><div class="tag">PISTA DEL SISTEMA</div><p>La copia se guardó a las <b>16:06</b>, contiene el <b>juego completo</b> y pesa <b>240 MB</b>.</p></div><div class="task"><h3>Selecciona la carpeta correcta.</h3>${opts('q7',[['📁','Música','16:08 · 80 MB · canciones'],['📁','Isla_Pixel_antiguo','15:10 · 240 MB · juego'],['📁','Isla_Pixel_copia','16:06 · 240 MB · juego'],['📁','Presentación','16:06 · 12 MB · diapositivas']],2)}<button class="btn small" style="margin-top:12px" data-check="q7" data-correct="2" data-points="1">Abrir carpeta</button><div class="feedback ${S.answers.q7_checked?(S.answers.q7===2?'good':'bad'):''}" role="status">${S.answers.q7_checked?(S.answers.q7===2?'✓ ¡Archivo encontrado! El juego está a salvo.':'↻ Comprueba las tres condiciones: hora, tamaño y contenido.'):'No basta con que coincida una sola pista.'}</div></div>${quiz('q8','Elige la frase que cuenta correctamente el descubrimiento.',[['','Mientras buscábamos, encontramos una copia.'],['','Mientras encontramos, buscábamos una copia.']],0,'¡Bien! Una acción en curso y un hecho puntual.','La búsqueda estaba en curso cuando ocurrió el descubrimiento.')}${talk('Explica cómo encontraste el archivo sin decir el nombre de la carpeta. El profesor tiene que deducirlo.')}${guide('6 min. Carpeta Isla_Pixel_copia. Pide que justifique descartando dos opciones. El segundo ejercicio busca contraste imperfecto/indefinido en este contexto.')}`}
-if(i===6){title='Tú decides';lead='El juego está recuperado, pero aún no hay internet. La presentación empieza pronto.';let a=S.answers.decision;let endings=['Puedes mostrar la copia en este equipo sin depender de internet. Tendrás que explicar al público el cambio de plan.','Si la conexión vuelve a tiempo, la versión en línea funcionará. Mientras esperas, conviene tener preparada la copia local.','Una explicación con capturas o una demostración preparada puede salvar la presentación, aunque el público no vea el juego completo.'];body=`<h2>¿Cuál es tu plan?</h2>${opts('decision',[['💻','Usar la copia local','Presentar desde el ordenador, si la copia puede ejecutarse.'],['📶','Esperar a que vuelva internet','Preparar un plan alternativo mientras tanto.'],['🎤','Cambiar la presentación','Explicar el juego con imágenes y ejemplos.']])}${Number.isInteger(a)?`<div class="scene"><div class="tag">CONSECUENCIA DE TU DECISIÓN</div><p>${endings[a]}</p></div>`:''}${field('reason','Defiende tu decisión: «Elijo… porque…».','Puedes escribir una o dos frases.')}${talk('El profesor defiende una opción diferente. Intenta convencerlo. ¿Qué ventajas tiene tu plan? ¿Qué harías si tampoco funcionara?')}${guide('6 min. No hay una única respuesta correcta. Elige otra opción y debate. Introduce «podríamos», «tenemos que» y «si no funciona, podemos…» sin explicación larga.')}`}
-if(i===7){title='Caso cerrado';lead='Ahora eres el responsable de contar lo ocurrido. Prepara un informe para el equipo.';body=`<div class="task"><h3>Tu informe de detective</h3>${field('report','Cuenta la historia en 5–7 frases.','Al principio… / Mientras… / De repente… / Después… / Al final…')}${field('advice','Escribe una recomendación para que no vuelva a pasar.','La próxima vez, el equipo tiene que…')}<p class="hint">Intenta usar dos verbos en indefinido, uno en imperfecto y tres conectores.</p></div>${talk('Cuenta el informe sin leerlo. Después, inventa un final diferente: ¿qué habría pasado si no existiera la copia?')}${S.done.includes(7)?`<div class="finish"><div class="tag">EXPEDIENTE FINAL</div><h2 style="margin:0">${S.done.length===8?'¡Misión completada!':'Informe registrado'}</h2><p>${esc(S.answers.alias||'Detective')}, has llegado al final. ${S.done.length===8?'Has completado las ocho misiones.':'Puedes volver a las misiones que quedan pendientes.'}</p><div class="scoreline"><div class="scorecard"><strong>${score()}/10</strong>Puntos de retos</div><div class="scorecard"><strong>${S.done.length}/8</strong>Misiones</div></div><button class="btn primary" data-download>Guardar mi informe (.txt)</button> <button class="btn" onclick="window.print()">Imprimir esta página</button></div>`:''}${guide('8 min. Corrige solo los errores que afecten a la comprensión o al objetivo del pasado. Comprueba que distingue hechos de hipótesis y puede narrar con conectores. Los puntos miden retos cerrados, no certifican el nivel B1.')}`}
-$('#stage').innerHTML=`<div class="mission-hero">${heroArt(i)}<div class="meta">Misión ${String(i+1).padStart(2,'0')} / 08 <span class="pill">${missions[i][1]} min</span><span class="pill">${missions[i][2]}</span></div><h1 tabindex="-1">${title}</h1><p class="lead">${lead}</p></div>${body}<div class="controls"><button class="btn ghost" data-prev ${i===0?'disabled':''}>← Anterior</button><div class="right">${i<7?`<button class="btn ghost" data-next>Ir a la siguiente</button><button class="btn primary" data-complete>${S.done.includes(i)?'✓ Hecho · continuar':'Completar y seguir →'}</button>`:`<button class="btn primary" data-complete>${S.done.includes(i)?'Actualizar informe':'Cerrar expediente ✓'}</button>`}</div></div>`;save();}
-function navigate(i){if(i<0||i>7)return;if('speechSynthesis'in window)window.speechSynthesis.cancel();S.page=i;render();$('#stage h1').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});}
-function award(id,n,good){if(good)S.scores[id]=n;}
-function complete(){if(!S.done.includes(S.page))S.done.push(S.page);if(S.page<7)navigate(S.page+1);else render();}
-function speak(j){let hint=$('#audioHint');if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){hint.textContent='No hay reproducción de voz disponible. Pulsa «Leer texto» o pide al profesor que lo lea.';return}const u=new SpeechSynthesisUtterance(scripts[j]);u.lang='es-ES';u.rate=.88;const voice=window.speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));if(voice)u.voice=voice;u.onstart=()=>{if($('#audioHint'))$('#audioHint').textContent='Reproduciendo declaración…'};u.onend=()=>{if($('#audioHint'))$('#audioHint').textContent='Declaración terminada. Puedes escucharla otra vez.'};u.onerror=()=>{if($('#audioHint'))$('#audioHint').textContent='No se pudo reproducir. Pulsa «Leer texto».'};window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}
-function download(){const text=['LA ÚLTIMA SEÑAL — Informe final','Nombre en clave: '+(S.answers.alias||'Detective'),'Puntos: '+score()+'/10','Misiones: '+S.done.length+'/8','', 'Mi decisión: '+(S.answers.reason||''),'','Mi informe:',S.answers.report||'','', 'Mi recomendación:',S.answers.advice||''].join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='mi_informe_la_ultima_senal.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function redraw(el){const y=window.scrollY;const key=Object.entries(el.dataset).filter(([k])=>['choice','index','check','move','dir','clue','transcript','ordercheck'].includes(k));render();window.scrollTo(0,y);if(key.length){const selector=key.map(([k,v])=>`[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${CSS.escape(v)}"]`).join('');const target=document.querySelector(selector);if(target&&!target.disabled)target.focus({preventScroll:true});}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(b.id==='teacherBtn'){S.teacher=!S.teacher;redraw(b);return}if(b.id==='resetBtn'){if(confirm('¿Reiniciar la misión? Se borrarán tus respuestas de este navegador.')){S=fresh();navigate(0)}return}if('page'in d){navigate(Number(d.page));return}if('prev'in d){navigate(S.page-1);return}if('next'in d){navigate(S.page+1);return}if('complete'in d){complete();return}if('choice'in d){S.answers[d.choice]=Number(d.index);S.answers[d.choice+'_checked']=false;redraw(b);return}if('check'in d){if(!Number.isInteger(S.answers[d.check])){const f=b.nextElementSibling;f.textContent='Elige una opción primero.';return}S.answers[d.check+'_checked']=true;award(d.check,Number(d.points),S.answers[d.check]===Number(d.correct));redraw(b);return}if('move'in d){let j=Number(d.move),k=j+Number(d.dir);if(k>=0&&k<S.order.length){[S.order[j],S.order[k]]=[S.order[k],S.order[j]];S.answers.order_checked=false;redraw(b)}return}if('ordercheck'in d){S.answers.order_checked=true;award('order',2,S.order.join()==='0,1,2,3');redraw(b);return}if('clue'in d){let n=Number(d.clue);if(!S.clues.includes(n))S.clues.push(n);redraw(b);return}if('speak'in d){speak(Number(d.speak));return}if('transcript'in d){let k='trans'+d.transcript;S.answers[k]=!S.answers[k];redraw(b);return}if('download'in d){download();return}});
-document.addEventListener('input',e=>{if(e.target.dataset.field){S.answers[e.target.dataset.field]=e.target.value;save()}});render();
-</script>
-<script type="module">
-const el=id=>document.getElementById(id), shell=document.querySelector('.shell');
-const invite=new URLSearchParams(location.hash.slice(1)).get('s');
-const teacherUid='CeMZb4wds8Vl1cMrIBzGYvjmmr72';
-const config={apiKey:"AIzaSyDnI5saihAjXIn9OOwk60X4XtB0C65mpn8",authDomain:"spanish-with-elkin-classroom.firebaseapp.com",projectId:"spanish-with-elkin-classroom",storageBucket:"spanish-with-elkin-classroom.firebasestorage.app",messagingSenderId:"500842761121",appId:"1:500842761121:web:ede6d442c65246ad9099e0",databaseURL:"https://spanish-with-elkin-classroom-default-rtdb.firebaseio.com"};
-function status(message,error=false){el('remoteStatus').textContent=message;el('remoteStatus').className=error?'err':'live';}
-function buttonBusy(btn,fn){btn.addEventListener('click',async()=>{btn.disabled=true;try{await fn();}catch(e){status('No se pudo completar: '+(e.code||e.message),true);}finally{btn.disabled=false;}});}
-function normalize(raw){const f=fresh();try{const v=JSON.parse(raw);if(v&&Number.isInteger(v.page)&&v.page>=0&&v.page<8&&Array.isArray(v.done)&&v.answers&&typeof v.answers==='object'&&v.scores&&typeof v.scores==='object'&&Array.isArray(v.order)&&v.order.length===4&&Array.isArray(v.clues)){return {...f,...v,teacher:false}}}catch{}return f;}
-function addAnswer(parent,title,value){const label=document.createElement('div');label.className='muted';label.textContent=title;const div=document.createElement('div');div.className='answer';div.textContent=value===undefined||value===''?'—':String(value);parent.append(label,div);}
-const choices={role:['Detective','Gamer','Estratega','Reportero'],q1:['Preparaban la presentación','Jugaban desde casa','Borraban archivos','Escuchaban un concierto'],q2:['Borró el juego','Desconectó internet','Conectó una memoria USB','Encontró la copia'],q3:['funcionó','funcionaba'],q4:['Nora','Leo','Mara'],q5:['Borrar el juego','Poner música','Reparar la conexión'],q6:['Leo robó el juego','El juego dejó de verse por la falta de conexión','Mara borró la copia','El videojuego nunca existió'],q7:['Música','Isla_Pixel_antiguo','Isla_Pixel_copia','Presentación'],q8:['Mientras buscábamos, encontramos una copia.','Mientras encontramos, buscábamos una copia.'],decision:['Usar la copia local','Esperar a que vuelva internet','Cambiar la presentación']};
-try{
-const {initializeApp}=await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js');
-const {getAuth,signInAnonymously,signInWithEmailAndPassword,signOut}=await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js');
-const {getDatabase,ref,set,get,onValue,remove,update}=await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js');
-const app=initializeApp(config,invite?'student':'teacher');const auth=getAuth(app),db=getDatabase(app);await auth.authStateReady();
-const roomRef=id=>ref(db,'rooms/'+id);
-if(invite!==null){
- el('remoteTitle').textContent='La última señal · estudiante';el('teacherBtn').hidden=true;el('teacherBtn').style.display='none';
- if(!/^[a-f0-9]{32}$/.test(invite))throw Error('Enlace de sala inválido');
- el('studentPanel').hidden=false;status('Enlace recibido. Pulsa Entrar a la misión.');
- let active=false,connected=false,timer,lastSent='',expiration=0,roomUnsub;
- onValue(ref(db,'.info/connected'),snap=>{connected=snap.val()===true;if(active)status(connected?'Conectado · sincronizando respuestas.':'Sin conexión. No cierres esta página.',!connected);});
- buttonBusy(el('joinRoom'),async()=>{
-  if(!auth.currentUser||!auth.currentUser.isAnonymous){if(auth.currentUser)await signOut(auth);await signInAnonymously(auth);}
-  const uid=auth.currentUser.uid;
-  try{await set(ref(db,'rooms/'+invite+'/studentUid'),uid);}catch(e){/* A returning member may already own the room. */}
-  let r;try{r=(await get(roomRef(invite))).val();}catch{throw Error('La sala no está disponible, ya está ocupada o ha vencido.');}
-  if(!r||r.studentUid!==uid||!r.open||r.expiresAt<=Date.now())throw Error('Sala cerrada, vencida u ocupada');
-  S=normalize(r.answers);expiration=r.expiresAt;active=true;lastSent=JSON.stringify({...S,teacher:false});
-  window.remoteSave=payload=>{if(!active||payload===lastSent)return;clearTimeout(timer);timer=setTimeout(async()=>{if(!active||Date.now()>=expiration)return;try{await set(ref(db,'rooms/'+invite+'/answers'),payload);lastSent=payload;if(active)status('Respuestas sincronizadas.');}catch(e){status('No se guardó la respuesta: '+(e.code||e.message),true);}},350);};
-  const close=()=>{active=false;clearTimeout(timer);shell.hidden=true;status('Esta sala se ha cerrado o ha vencido.',true);if(roomUnsub)roomUnsub();};
-  roomUnsub=onValue(roomRef(invite),snap=>{const v=snap.val();if(!v||!v.open||v.expiresAt<=Date.now())close();},close);
-  setTimeout(close,Math.max(0,expiration-Date.now()));
-  el('studentPanel').hidden=true;shell.hidden=false;render();status('Conectado. Tu profesor recibe tus respuestas.');
- });
-}else{
- el('remoteTitle').textContent='Panel del profesor';let current=null,unsub=null,roomsUnsub=null,rooms={};
- function drawRoom(){const r=rooms[current];el('currentRoom').hidden=!r;el('emptyRoom').hidden=!!r;if(!r)return;const active=r.open&&r.expiresAt>Date.now();el('roomState').textContent=(active?'Sala abierta':'Sala cerrada o vencida')+' · '+(r.studentUid?'Estudiante registrado':'Esperando estudiante');el('closeRoom').disabled=!active;el('copyInvite').disabled=!active;const box=el('liveAnswers');box.replaceChildren();if(!r.answers){addAnswer(box,'Estado','Todavía no hay respuestas.');return;}const st=normalize(r.answers),a=st.answers;const grid=document.createElement('div');grid.className='rgrid';box.append(grid);addAnswer(grid,'Nombre en clave',a.alias);addAnswer(grid,'Misión actual',`${st.page+1}/8 · ${missions[st.page][0]}`);addAnswer(grid,'Misiones completadas',`${st.done.length}/8`);addAnswer(grid,'Puntos',`${Object.values(st.scores).reduce((a,b)=>a+(Number(b)||0),0)}/10`);for(const [k,opts]of Object.entries(choices)){if(a[k]!==undefined)addAnswer(grid,k==='role'?'Papel':k==='decision'?'Decisión':'Pregunta '+k.slice(1),opts[a[k]]??'Opción desconocida');}addAnswer(grid,'Cronología (orden de los acontecimientos)',st.order.map(i=>timeline[i]).join(' → '));addAnswer(grid,'Pistas abiertas',st.clues.length+'/4');addAnswer(box,'Justificación',a.reason);addAnswer(box,'Informe final',a.report);addAnswer(box,'Recomendación',a.advice);}
- function drawList(){const list=el('roomList');list.replaceChildren();el('metricRooms').textContent=Object.keys(rooms).length;el('metricOpen').textContent=Object.values(rooms).filter(r=>r.open&&r.expiresAt>Date.now()).length;el('metricJoined').textContent=Object.values(rooms).filter(r=>r.studentUid).length;const sorted=Object.entries(rooms).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));for(const [id,r] of sorted){const row=document.createElement('div');row.className='room';const b=document.createElement('button');b.className='btn small'+(id===current?' primary':'');b.textContent=(r.open&&r.expiresAt>Date.now()?'Abierta':'Cerrada')+' · '+new Date(r.createdAt||0).toLocaleString()+' · '+id.slice(0,6);b.onclick=()=>{current=id;drawList();drawRoom();};row.append(b);list.append(row);}if(!sorted.length)list.textContent='No hay salas todavía.';drawRoom();}
- async function teacherStart(){if(auth.currentUser?.uid!==teacherUid){if(auth.currentUser)await signOut(auth);el('login').hidden=false;status('Inicia sesión con la cuenta de profesor que creaste en Firebase.');return;}el('login').hidden=true;el('teacherPanel').hidden=false;status('Sesión de profesor iniciada.');roomsUnsub=onValue(ref(db,'rooms'),snap=>{rooms=snap.val()||{};if(!current||!rooms[current])current=Object.keys(rooms)[0]||null;drawList();},e=>status('No se pudieron leer las salas: '+e.code,true));}
- el('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;try{await signInWithEmailAndPassword(auth,el('email').value,el('password').value);el('password').value='';await teacherStart();}catch(e){status('No se pudo iniciar sesión: '+(e.code||e.message),true);}finally{btn.disabled=false;}});
- buttonBusy(el('createRoom'),async()=>{if(location.protocol!=='https:'&&location.hostname!=='localhost')throw Error('Publica este archivo en un sitio HTTPS antes de crear una sala.');const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');await set(roomRef(id),{open:true,createdAt:Date.now(),expiresAt:Date.now()+3*60*60*1000});current=id;drawList();status('Sala creada. Copia el enlace y compártelo con el estudiante.');});
- buttonBusy(el('copyInvite'),async()=>{if(!current||!rooms[current])return;const url=new URL(location.href);url.hash='s='+current;try{await navigator.clipboard.writeText(url.href);status('Enlace copiado. Envíalo únicamente al estudiante.');}catch{prompt('Copia este enlace privado:',url.href);}});
- buttonBusy(el('closeRoom'),async()=>{if(current&&confirm('¿Cerrar esta sala? El estudiante ya no podrá acceder.'))await update(roomRef(current),{open:false});});
- buttonBusy(el('deleteRoom'),async()=>{if(current&&confirm('¿Borrar definitivamente esta sala y todas sus respuestas?')){await remove(roomRef(current));current=null;drawList();}});
- buttonBusy(el('logout'),async()=>{if(roomsUnsub)roomsUnsub();await signOut(auth);location.reload();});
- el('showLesson').onclick=()=>{shell.hidden=!shell.hidden;S.teacher=true;render();el('showLesson').textContent=shell.hidden?'Ver material del profesor':'Ocultar material del profesor';};
- await teacherStart();
+
+/* Audio Feedback Synthesizer (Web Audio API - Zero external files) */
+let soundEnabled = true;
+const audioCtx = typeof AudioContext !== 'undefined' ? new AudioContext() : null;
+function playTone(type) {
+  if (!soundEnabled || !audioCtx) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  const now = audioCtx.currentTime;
+  if (type === 'ok') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(523.25, now);
+    osc.frequency.setValueAtTime(659.25, now + 0.09);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+    osc.start(now); osc.stop(now + 0.28);
+  } else if (type === 'bad') {
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.setValueAtTime(175, now + 0.12);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+    osc.start(now); osc.stop(now + 0.28);
+  } else if (type === 'click') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(420, now);
+    gain.gain.setValueAtTime(0.03, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    osc.start(now); osc.stop(now + 0.06);
+  }
 }
-}catch(e){status('No se pudo conectar con Firebase: '+(e.code||e.message)+'. Comprueba la conexión y la configuración.',true);}
-</script></body></html>
+
+const missionArt = ['▣','✉','◷','♫','⌕','▤','⇄','✓'];
+function heroArt(i) {
+  return `<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 220 180">
+    <circle cx="110" cy="90" r="71" fill="#b7a3ff" opacity=".09"/>
+    <circle cx="110" cy="90" r="60" fill="none" stroke="#ad98ff" stroke-dasharray="4 9" opacity=".5"/>
+    <g transform="rotate(-9 110 90)">
+      <rect x="61" y="41" width="98" height="98" rx="24" fill="#25234c" stroke="#b5a0ff" stroke-width="2"/>
+      <text x="110" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="62" font-weight="700" fill="#93f3d1">${missionArt[i]}</text>
+    </g>
+    <circle cx="175" cy="40" r="7" fill="#83f7cf"/>
+    <circle cx="45" cy="132" r="5" fill="#ffd58b"/>
+  </svg></div>`;
+}
+
+const missions = [
+  ['La alerta', 5, 'Contexto y rol'],
+  ['El chat del equipo', 7, 'Lectura e inferencia'],
+  ['La cronología', 6, 'Contraste de pasados'],
+  ['Tres versiones', 7, 'Comprensión auditiva'],
+  ['El panel secreto', 7, 'Deducción e hipótesis'],
+  ['El explorador', 6, 'Lógica y discriminación'],
+  ['La encrucijada', 6, 'Argumentación oral'],
+  ['Informe final', 6, 'Producción escrita']
+];
+
+const fresh = () => ({
+  page: 0,
+  done: [],
+  scores: {},
+  answers: {},
+  order: [3, 0, 4, 1, 2], // 5 eventos (incluye 1 distractor que no ocurrió)
+  clues: [],
+  listened: [],
+  teacher: false
+});
+
+let S = fresh();
+const $ = s => document.querySelector(s);
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function save(changedFields = null) {
+  if (window.remoteSave) window.remoteSave(S, changedFields);
+}
+function score() {
+  return Object.values(S.scores).reduce((a, b) => a + (Number(b) || 0), 0);
+}
+
+const roleData = [
+  { name: 'Analista de Sistemas', icon: '💻', desc: 'Detecto fallos técnicos y rastreo registros del servidor.', bonus: 'Como Analista de Sistemas, notas que el código de error 503 indica caída de red externa, no borrado manual.' },
+  { name: 'Investigador de Campo', icon: '🔍', desc: 'Cruzo horarios, coartadas y movimientos físicos en la sala.', bonus: 'Como Investigador de Campo, confirmas que Leo estuvo frente al proyector con todo el público mirando: no tuvo tiempo de borrar nada.' },
+  { name: 'Estratega de Crisis', icon: '🧩', desc: 'Evalúo riesgos y diseño planes alternativos bajo presión.', bonus: 'Como Estratega de Crisis, observas que el servidor guarda copias automáticas cada 15 minutos en la carpeta local /backups.' },
+  { name: 'Cronista del Caso', icon: '🎙️', desc: 'Analizo las contradicciones en el discurso de los testigos.', bonus: 'Como Cronista del Caso, detectas que Nora dijo «no vi que tocara el juego», lo cual es una observación neutral, no una acusación.' }
+];
+
+const timelineEvents = [
+  '16:00 · La versión en línea de Isla Pixel funcionaba sin problemas durante la prueba.',
+  '16:05 · Se cayó la conexión Wi-Fi del auditorio y la pantalla se quedó en blanco.',
+  '16:06 · El sistema ejecutó un respaldo automático local de 240 MB.',
+  '16:08 · Leo conectó su memoria USB para reproducir música ambiental.',
+  'DISTRACTOR · Alguien desinstaló el programa del ordenador principal (Falso: nunca ocurrió).'
+];
+
+const clues = [
+  ['📡', 'Log de Red · 16:05', 'Desconexión abrupta del servidor central (Error 503). Sin acceso a la nube desde las 16:05.'],
+  ['💾', 'Respaldo Automático · 16:06', 'Copia de seguridad generada localmente: 240 MB. Estado: íntegro y ejecutable sin red.'],
+  ['🎵', 'Puerto USB · 16:08', 'Dispositivo externo "LEO_MIX" montado. Contiene únicamente 14 archivos .mp3 (80 MB).'],
+  ['🖥️', 'Historial de Pantalla · 16:10', 'El navegador intentó cargar la URL remota y devolvió página en blanco por falta de red.']
+];
+
+const scripts = [
+  {
+    name: 'Nora', role: 'Programadora principal', avatar: '👩‍💻', pitch: 1.18, rate: 0.96,
+    text: 'A las cuatro en punto yo estaba revisando los últimos niveles del juego y todo iba fluido. Estábamos muy nerviosos porque el jurado ya estaba entrando al salón. Cinco minutos después, el icono del Wi-Fi desapareció y la pantalla se puso blanca. Yo me quedé paralizada, pero estoy segura de que no toqué ninguna carpeta del sistema.'
+  },
+  {
+    name: 'Leo', role: 'Encargado de sonido', avatar: '🎧', pitch: 0.85, rate: 0.92,
+    text: 'Mira, sé que parece sospechoso porque me acerqué al ordenador justo antes del fallo, pero a las cuatro y ocho solo conecté mi memoria USB para poner la música de fondo. Ni siquiera abrí la carpeta del videojuego. Si hubiera querido sabotear la presentación, no lo habría hecho delante de treinta personas.'
+  },
+  {
+    name: 'Mara', role: 'Coordinadora técnica', avatar: '🛠️', pitch: 1.05, rate: 0.90,
+    text: 'Cuando vi que la pantalla no respondía, no perdí el tiempo buscando culpables y abrí el registro interno del equipo. Ahí descubrí que, un minuto después de cortarse internet, el propio programa había guardado una copia de seguridad en el disco duro. El problema es que el sistema la guardó con un nombre genérico y hay varias carpetas parecidas.'
+  }
+];
+
+function scaffoldingBox(title, cols) {
+  return `<details class="scaffolding">
+    <summary>💡 Banco de recursos B1 · ${title}</summary>
+    <div class="scaffolding-grid">
+      ${cols.map(c => `<div class="scaffolding-col"><strong>${c[0]}</strong><ul>${c[1].map(item => `<li>${item}</li>`).join('')}</ul></div>`).join('')}
+    </div>
+  </details>`;
+}
+
+const talk = t => `<div class="talk"><b>🎙 Interacción oral con tu profesor</b><p>${t}</p></div>`;
+const guide = t => S.teacher ? `<div class="teacher"><b>Guía docente · solo visible para el profesor</b><p>${t}</p></div>` : '';
+const field = (id, label, placeholder = 'Escribe tu respuesta aquí…') =>
+  `<label class="field"><span>${label}</span><textarea maxlength="5000" data-field="${id}" placeholder="${placeholder}">${esc(S.answers[id])}</textarea></label>`;
+
+function opts(id, arr, correct = null) {
+  return `<div class="grid">${arr.map((v, i) => {
+    const sel = S.answers[id] === i;
+    const checked = S.answers[id + '_checked'] === true;
+    const cls = sel ? (checked && correct !== null ? (i === correct ? 'correct' : 'wrong') : 'selected') : '';
+    return `<button type="button" data-choice="${id}" data-index="${i}" aria-pressed="${sel}" class="choice ${cls}">
+      ${v[0] ? `<span class="emoji" aria-hidden="true">${v[0]}</span>` : ''}
+      <b>${v[1]}</b>
+      ${v[2] ? `<small>${v[2]}</small>` : ''}
+    </button>`;
+  }).join('')}</div>`;
+}
+
+function quiz(id, question, arr, correct, successMsg, wrongMsgs, pts = 1) {
+  const checked = S.answers[id + '_checked'] === true;
+  const sel = S.answers[id];
+  const good = sel === correct;
+  const feedbackText = checked
+    ? (good ? '✓ ' + successMsg : '↻ ' + (Array.isArray(wrongMsgs) ? (wrongMsgs[sel] || wrongMsgs[0]) : wrongMsgs))
+    : 'Selecciona una opción y pulsa Comprobar.';
+  return `<div class="task">
+    <h3>${question}</h3>
+    ${opts(id, arr, correct)}
+    <button class="btn small" style="margin-top:14px" data-check="${id}" data-correct="${correct}" data-points="${pts}">Comprobar respuesta</button>
+    <div class="feedback ${checked ? (good ? 'good' : 'bad') : ''}" role="status">${feedbackText}</div>
+  </div>`;
+}
+
+function canCompleteCurrent() {
+  const i = S.page;
+  if (i === 0) return Number.isInteger(S.answers.role) && (S.answers.alias || '').trim().length >= 2;
+  if (i === 1) return S.answers.q1_checked && S.answers.q2_checked;
+  if (i === 2) return S.answers.order_checked && S.answers.q3_checked;
+  if (i === 3) return S.answers.q4_checked && S.answers.q5_checked;
+  if (i === 4) return S.clues.length >= 3 && S.answers.q6_checked;
+  if (i === 5) return S.answers.q7_checked && S.answers.q8_checked;
+  if (i === 6) return Number.isInteger(S.answers.decision) && (S.answers.reason || '').trim().length >= 10;
+  if (i === 7) return (S.answers.report || '').trim().length >= 25 && (S.answers.advice || '').trim().length >= 10;
+  return true;
+}
+
+function updateChrome() {
+  $('#progressText').textContent = `${S.done.length}/8 fases`;
+  $('#points').textContent = `${score()}/12 puntos`;
+  $('#progressFill').style.width = `${(S.done.length / 8) * 100}%`;
+  $('#progressBar').setAttribute('aria-valuenow', S.done.length);
+  $('#clueCountBadge').textContent = `${S.clues.length}/4`;
+  $('#teacherBtn').setAttribute('aria-pressed', String(S.teacher));
+  $('#teacherBtn').textContent = S.teacher ? 'Ocultar guía' : 'Guía del profesor';
+  $('#nav').innerHTML = missions.map((m, i) => `
+    <button type="button" class="${S.page === i ? 'active ' : ''}${S.done.includes(i) ? 'done' : ''}" data-page="${i}" ${S.page === i ? 'aria-current="step"' : ''}>
+      <span class="num">${S.done.includes(i) ? '✓' : String(i + 1).padStart(2, '0')}</span>
+      <span><b>${m[0]}</b><small>${m[1]} min · ${m[2]}</small></span>
+    </button>
+  `).join('');
+}
+
+function render() {
+  updateChrome();
+  const i = S.page;
+  let body = '', title = '', lead = '';
+
+  /* FASE 0: LA ALERTA */
+  if (i === 0) {
+    title = 'La última señal';
+    lead = 'Faltan 50 minutos para la final de la feria tecnológica. El proyecto estrella acaba de desaparecer de la pantalla.';
+    body = `
+      <div class="scene">
+        <div class="tag">ALERTA EN EL AUDITORIO · 16:10</div>
+        <h2>¡El estreno de <em>Isla Pixel</em> está en peligro!</h2>
+        <p>Tres estudiantes —Nora, Leo y Mara— llevaban meses desarrollando un videojuego educativo. Justo cuando el jurado se acercaba al escenario, la pantalla se quedó completamente en blanco. Tu especialidad determinará qué pista adicional recibirás más adelante.</p>
+      </div>
+      <h2>1. Elige tu especialidad en la investigación</h2>
+      ${opts('role', roleData.map(r => [r.icon, r.name, r.desc]))}
+      <label class="field">
+        <span>2. Registra tu nombre en clave (obligatorio para avanzar)</span>
+        <input class="input" data-field="alias" value="${esc(S.answers.alias)}" placeholder="Ej.: Agente Sombra / Pixel 13" maxlength="40">
+      </label>
+      ${scaffoldingBox('Expresar primeras hipótesis', [
+        ['Probabilidad (Indicativo)', ['A lo mejor se ha ido la luz.', 'Seguramente alguien cerró el programa.', 'Igual es un fallo del proyector.']],
+        ['Duda (Subjuntivo B1)', ['Es posible que haya un virus.', 'Puede que se haya desconectado el cable.', 'No creo que alguien lo haya borrado.']]
+      ])}
+      ${talk('Antes de abrir el expediente: ¿Qué crees que pudo pasar en esa sala? Formula dos hipótesis usando «a lo mejor» y «puede que + subjuntivo».')}
+      ${guide('5 min. Activa el léxico tecnológico y las estructuras de hipótesis B1. Nota: El rol elegido aquí desbloqueará una pista exclusiva en la Fase 5.')}
+    `;
+  }
+
+  /* FASE 1: EL CHAT DEL EQUIPO */
+  if (i === 1) {
+    title = 'El chat del equipo';
+    lead = 'Analiza la conversación interna del grupo. Separa los hechos confirmados de las simples suposiciones.';
+    body = `
+      <div class="chat-window">
+        <div class="chat-header">
+          <div># equipo-isla-pixel</div>
+          <span>● 3 miembros en línea · 16:12</span>
+        </div>
+        <div class="chat-body">
+          <div class="msg nora">
+            <div class="msg-meta"><span>Nora (Dev)</span><span>16:11</span></div>
+            ¡Chicos, desastre total! A las cuatro el juego iba perfecto. Estábamos ensayando la presentación cuando, de repente, se cayó la conexión del auditorio y la pantalla se quedó en blanco.
+          </div>
+          <div class="msg leo">
+            <div class="msg-meta"><span>Leo (Audio)</span><span>16:12</span></div>
+            Yo me acerqué al portátil a las 16:08 para conectar mi memoria USB con la música de ambiente, ¡pero juro que no toqué ninguna carpeta del juego!
+          </div>
+          <div class="msg nora">
+            <div class="msg-meta"><span>Nora (Dev)</span><span>16:13</span></div>
+            Tranquilo, Leo, no te estoy acusando; de hecho, no vi que abrieras ningún archivo. Mara está revisando el sistema porque cree que el programa guardó una copia automática antes de perder la red.
+          </div>
+          <div class="msg sys">⚠ Mensaje fijado: El jurado evaluará el proyecto a las 17:00 en punto.</div>
+        </div>
+      </div>
+
+      ${quiz('q1', '1. Según el chat, ¿qué ocurría exactamente cuando falló la conexión?', [
+        ['', 'Estaban ensayando la presentación del juego'],
+        ['', 'Leo estaba instalando música desde su USB'],
+        ['', 'El jurado ya estaba evaluando el proyecto'],
+        ['', 'Mara estaba borrando archivos antiguos']
+      ], 0,
+      'Exacto. El imperfecto («estábamos ensayando») describe la acción en desarrollo interrumpida por la caída de red.',
+      [
+        '',
+        'Fíjate en las horas: la red cayó antes (16:05) de que Leo conectara su USB (16:08).',
+        'El mensaje fijado indica que la evaluación es a las 17:00, todavía falta tiempo.',
+        'Mara está buscando una copia de seguridad, no borrando archivos.'
+      ])}
+
+      ${quiz('q2', '2. ¿Qué actitud muestra Nora hacia Leo en el chat?', [
+        ['', 'Lo acusa directamente de haber saboteado el ordenador'],
+        ['', 'Aclara que no lo culpa porque no vio que tocara los archivos'],
+        ['', 'Le pide que desconecte su memoria USB inmediatamente'],
+        ['', 'Duda de que Leo estuviera en el escenario']
+      ], 1,
+      'Muy bien. Nora distingue entre lo que Leo hizo (conectar el USB) y lo que no hizo (tocar el juego).',
+      [
+        'Relee el último mensaje de Nora: dice explícitamente «no te estoy acusando».',
+        '',
+        'Nora no menciona desconectar la memoria USB.',
+        'Nora confirma que lo vio acercarse, pero sin abrir archivos del juego.'
+      ])}
+
+      ${talk('En español, ¿qué diferencia hay entre decir «Leo borró el archivo» y «Puede que Leo borrara el archivo»? ¿Por qué es importante esta diferencia en una investigación?')}
+      ${guide('7 min. Trabaja la comprensión lectora detallada y el contraste entre afirmación categórica (indicativo) y suposición (subjuntivo).')}
+    `;
+  }
+
+  /* FASE 2: LA CRONOLOGÍA */
+  if (i === 2) {
+    title = 'Reconstruye la cronología';
+    lead = 'Arrastra las tarjetas para ordenar los 4 hechos reales y deja el evento falso al final (posición 5).';
+    body = `
+      <div class="task">
+        <h3>Ordena la secuencia cronológica (1 al 4) y descarta el evento falso en el 5:</h3>
+        <div id="sortableList">
+          ${S.order.map((n, j) => `
+            <div class="lineitem" draggable="true" data-drag-idx="${j}">
+              <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+              <span class="order">${j + 1}</span>
+              <span class="txt">${timelineEvents[n]}</span>
+              <span class="move">
+                <button type="button" aria-label="Subir elemento ${j + 1}" data-move="${j}" data-dir="-1" ${j === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" aria-label="Bajar elemento ${j + 1}" data-move="${j}" data-dir="1" ${j === 4 ? 'disabled' : ''}>↓</button>
+              </span>
+            </div>
+          `).join('')}
+        </div>
+        <button class="btn small" style="margin-top:10px" data-ordercheck>Verificar secuencia</button>
+        <div class="feedback ${S.answers.order_checked ? (S.order.join() === '0,1,2,3,4' ? 'good' : 'bad') : ''}" role="status">
+          ${S.answers.order_checked
+            ? (S.order.join() === '0,1,2,3,4'
+              ? '✓ Cronología perfecta: 16:00 → 16:05 → 16:06 → 16:08, y el evento falso descartado al final.'
+              : '↻ Revisa las horas: primero funcionaba (16:00), luego cayó la red (16:05), después se guardó la copia (16:06) y el evento falso va en el 5.')
+            : 'Puedes arrastrar las filas con el ratón o usar las flechas.'}
+        </div>
+      </div>
+
+      ${quiz('q3', 'Completa el relato: «El juego ___ con normalidad cuando, de repente, la señal ___».', [
+        ['', 'funcionó / se caía'],
+        ['', 'funcionaba / se cayó'],
+        ['', 'había funcionado / caía']
+      ], 1,
+      '¡Correcto! Imperfecto («funcionaba») para el contexto en curso + Indefinido («se cayó») para la interrupción puntual.',
+      [
+        'Al revés: «funcionó» expresa acción terminada y «se caía» descripción.',
+        '',
+        '«Caía» en imperfecto no transmite la interrupción súbita que marca «de repente».'
+      ], 2)}
+
+      ${scaffoldingBox('Conectores para narrar en pasado', [
+        ['Inicio y contexto', ['Al principio / A las cuatro en punto…', 'Mientras estábamos probando…']],
+        ['Ruptura y secuencia', ['De repente / Sin previo aviso…', 'Un minuto más tarde / Acto seguido…', 'Al final / Finalmente…']]
+      ])}
+      ${talk('Narra los cuatro hechos reales seguidos sin mirar la pantalla usando: «Al principio», «mientras», «de repente» y «un par de minutos después».')}
+      ${guide('6 min. El reto incluye ahora 5 elementos (1 distractor) y Drag & Drop. Puntuación doble (2 pts) en el ordenamiento.')}
+    `;
+  }
+
+  /* FASE 3: TRES VERSIONES (AUDIO) */
+  if (i === 3) {
+    title = 'Declaraciones de los testigos';
+    lead = 'Escucha los tres testimonios. La transcripción está bloqueada hasta que reproduzcas cada audio al menos una vez.';
+    body = `
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+        ${scripts.map((sc, j) => {
+          const heard = S.listened.includes(j);
+          const showTrans = S.answers['trans' + j] === true;
+          return `
+            <div class="person">
+              <div>
+                <div class="person-head">
+                  <div class="avatar">${sc.avatar}</div>
+                  <div>
+                    <h3>${sc.name}</h3>
+                    <small>${sc.role}</small>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                  <button type="button" class="btn small mint" data-speak="${j}">▶ Escuchar audio</button>
+                  <button type="button" class="btn small ghost" data-transcript="${j}" ${!heard ? 'disabled title="Escucha el audio primero"' : ''}>
+                    ${showTrans ? 'Ocultar texto' : (heard ? 'Ver transcripción' : '🔒 Bloqueado')}
+                  </button>
+                </div>
+                ${showTrans ? `<div class="transcript-box">${sc.text}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <p class="hint" id="audioHint" role="status" style="margin-top:10px">Pulsa «Escuchar audio» en cada tarjeta. Cada testigo tiene un timbre de voz distinto.</p>
+
+      ${quiz('q4', '1. ¿Por qué dice Leo que su coartada es creíble?', [
+        ['', 'Porque estaba fuera del auditorio cuando falló la red'],
+        ['', 'Porque había treinta personas mirando hacia el ordenador'],
+        ['', 'Porque su memoria USB estaba vacía']
+      ], 1,
+      'Exacto. Leo argumenta con un condicional compuesto: no habría saboteado el equipo delante de treinta testigos.',
+      [
+        'Leo sí estaba en el escenario; de hecho, se acercó a las 16:08.',
+        '',
+        'Su memoria tenía música, no estaba vacía.'
+      ])}
+
+      ${quiz('q5', '2. ¿Qué dificultad menciona Mara respecto a la copia de seguridad?', [
+        ['', 'Que el archivo está dañado y no se puede abrir'],
+        ['', 'Que el sistema le puso un nombre genérico entre muchas carpetas'],
+        ['', 'Que la copia se guardó en la memoria USB de Leo']
+      ], 1,
+      '¡Bien! Mara explica que el sistema la guardó localmente, pero con un nombre poco claro.',
+      [
+        'La copia está intacta, el problema es localizarla.',
+        '',
+        'Se guardó en el disco duro del equipo, no en el USB.'
+      ])}
+
+      ${talk('Fíjate en la frase de Leo: «Si hubiera querido sabotear la presentación, no lo habría hecho delante de treinta personas». ¿Qué quiere decir exactamente con esa estructura?')}
+      ${guide('7 min. Comprensión auditiva con desbloqueo progresivo de transcripción y tonos diferenciados por personaje. Refuerza la comprensión pasiva del condicional compuesto.')}
+    `;
+  }
+
+  /* FASE 4: EL PANEL SECRETO */
+  if (i === 4) {
+    const roleIdx = Number.isInteger(S.answers.role) ? S.answers.role : 0;
+    const rInfo = roleData[roleIdx];
+    title = 'Terminal de registros';
+    lead = 'Inspecciona al menos 3 de los 4 registros del sistema para desbloquear la hipótesis final.';
+    body = `
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span>ROOT@ISLA-PIXEL-SRV:~# cat /var/log/audit.log</span>
+          <span>REGISTROS ABIERTOS: ${S.clues.length}/4</span>
+        </div>
+        <div class="cluegrid">
+          ${clues.map((c, j) => {
+            const open = S.clues.includes(j);
+            return `<button type="button" class="choice clue ${open ? 'revealed' : ''}" data-clue="${j}" aria-expanded="${open}">
+              <span class="emoji" aria-hidden="true">${c[0]}</span>
+              <b>${c[1]}</b>
+              <small>${open ? c[2] : '[ARCHIVO CIFRADO · PULSA PARA ANALIZAR]'}</small>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="role-bonus">
+          <strong>${rInfo.icon} Informe exclusivo de tu especialidad (${rInfo.name}):</strong><br>
+          ${rInfo.bonus}
+        </div>
+      </div>
+
+      ${S.clues.length < 3
+        ? `<div class="scene"><p>🔒 <b>Análisis bloqueado:</b> Abre al menos ${3 - S.clues.length} registro(s) más en la terminal para habilitar la pregunta de deducción.</p></div>`
+        : quiz('q6', 'Con todas las pruebas sobre la mesa, ¿cuál es la conclusión lógica?', [
+            ['', 'Leo borró el juego accidentalmente al conectar su USB de música'],
+            ['', 'La pantalla quedó en blanco por la caída de red, pero existe una copia local intacta'],
+            ['', 'Nora olvidó guardar los cambios antes de las cuatro de la tarde']
+          ], 1,
+          'Deducción impecable. Los horarios y los registros técnicos demuestran que no hubo sabotaje.',
+          [
+            'El registro USB muestra que solo tenía archivos .mp3 y se conectó 3 minutos después de la caída.',
+            '',
+            'A las 16:00 todo funcionaba y el sistema creó una copia a las 16:06.'
+          ], 2)}
+
+      ${talk('Usa la información exclusiva de tu rol para convencer a tu profesor de la inocencia de Leo. Empieza con: «Según los registros que he analizado, es imposible que Leo…».')}
+      ${guide('7 min. Aquí se materializa la elección de rol de la Fase 1 y se obliga a abrir las pistas antes de responder. Puntuación doble (2 pts).')}
+    `;
+  }
+
+  /* FASE 5: EL EXPLORADOR DE ARCHIVOS */
+  if (i === 5) {
+    title = 'Recupera el archivo';
+    lead = 'Has entrado al directorio del sistema. Filtra los metadatos y abre la única carpeta válida.';
+    body = `
+      <div class="explorer">
+        <div class="explorer-bar">📁 Este equipo &gt; Disco Local (C:) &gt; Usuarios &gt; FeriaTech &gt; Respaldos</div>
+        <div class="explorer-body">
+          <p class="muted" style="margin-top:0">Recuerda los datos de tu libreta: <b>16:06</b> · <b>240 MB</b> · <b>Ejecutable del juego completo</b>.</p>
+          ${opts('q7', [
+            ['📁', 'LEO_MIX_Backup', 'Modificado: 16:08 · Tamaño: 80 MB · Tipo: Carpeta de audio (.mp3)'],
+            ['📁', 'IslaPixel_build_v1', 'Modificado: 14:30 · Tamaño: 240 MB · Tipo: Versión beta incompleta'],
+            ['📁', 'sys_autosave_1606', 'Modificado: 16:06 · Tamaño: 240 MB · Tipo: Paquete ejecutable completo'],
+            ['📁', 'Presentacion_Diapositivas', 'Modificado: 16:06 · Tamaño: 14 MB · Tipo: Archivo PDF/PPT']
+          ], 2)}
+          <button type="button" class="btn small mint" style="margin-top:14px" data-check="q7" data-correct="2" data-points="2">Ejecutar carpeta seleccionada</button>
+          <div class="feedback ${S.answers.q7_checked ? (S.answers.q7 === 2 ? 'good' : 'bad') : ''}" role="status">
+            ${S.answers.q7_checked
+              ? (S.answers.q7 === 2
+                ? '✓ ¡Archivo recuperado! sys_autosave_1606 contiene el juego completo y arranca sin internet.'
+                : '↻ Error de archivo: comprueba simultáneamente la hora (16:06), el peso (240 MB) y el contenido.')
+              : 'Selecciona la carpeta que cumple las tres condiciones.'}
+          </div>
+        </div>
+      </div>
+
+      ${quiz('q8', 'Elige la oración que mejor resume el hallazgo para el equipo:', [
+        ['', 'Mientras revisábamos los registros, encontramos la copia que el sistema había guardado.'],
+        ['', 'Mientras encontramos la copia, revisábamos los registros que el sistema guardaba.']
+      ], 0,
+      '¡Excelente! Combina imperfecto (acción en curso), indefinido (hallazgo puntual) y pluscuamperfecto (acción anterior: «había guardado»).',
+      [
+        '',
+        'El hallazgo («encontramos») es la acción puntual que ocurre durante la revisión («mientras revisábamos»).'
+      ])}
+
+      ${talk('Describe en voz alta por qué descartaste las otras tres carpetas usando estructuras de contraste: «No podía ser la carpeta X porque…».')}
+      ${guide('6 min. Refuerza la discriminación de datos y presenta de forma natural el pretérito pluscuamperfecto («había guardado»).')}
+    `;
+  }
+
+  /* FASE 6: LA ENCRUCIJADA */
+  if (i === 6) {
+    title = 'La encrucijada';
+    lead = 'Tienes el juego recuperado, pero el Wi-Fi del auditorio sigue caído y el jurado entra en 5 minutos.';
+    const a = S.answers.decision;
+    const consequences = [
+      'Has elegido ejecutar la copia local sin red. Ventaja: el jurado verá el juego real en vivo. Riesgo: algunas funciones multijugador en la nube no estarán disponibles y tendrás que justificarlo.',
+      'Has elegido esperar a que vuelva internet. Ventaja: si regresa la señal, el juego funcionará al 100%. Riesgo: si no vuelve a tiempo, perderás tu turno de evaluación.',
+      'Has elegido hacer una presentación teórica con diapositivas. Ventaja: cero riesgo técnico. Riesgo: el jurado no podrá probar la jugabilidad real de Isla Pixel.'
+    ];
+    body = `
+      <h2>¿Qué estrategia propones al equipo?</h2>
+      ${opts('decision', [
+        ['💻', 'Plan A: Ejecutar la copia local', 'Presentar el juego offline desde el disco duro, aunque falten funciones en línea.'],
+        ['📶', 'Plan B: Esperar la reconexión', 'Pedir 5 minutos extra al jurado con la esperanza de que vuelva el Wi-Fi.'],
+        ['🎤', 'Plan C: Presentación sin demo', 'Explicar el diseño y la mecánica con capturas de pantalla para evitar fallos.']
+      ])}
+      ${Number.isInteger(a) ? `<div class="scene"><div class="tag">ANÁLISIS DE RIESGO DE TU DECISIÓN</div><p>${consequences[a]}</p></div>` : ''}
+      ${field('reason', 'Argumenta tu postura por escrito (mínimo 2 frases):', 'Yo optaría por el Plan… porque, aunque…, nos permite…')}
+      ${scaffoldingBox('Argumentar y negociar (Nivel B1)', [
+        ['Proponer y recomendar', ['Yo que vosotros, elegiría…', 'Lo más sensato sería + infinitivo', 'Conviene que + subjuntivo']],
+        ['Concesión y contraste', ['Aunque no tengamos internet, podemos…', 'A pesar de que falte la red…', 'Si no funciona, siempre podemos…']]
+      ])}
+      ${talk('Tu profesor va a defender exactamente el plan contrario al tuyo. Debate con él durante 3 minutos e intenta llegar a un acuerdo.')}
+      ${guide('6 min. Adopta la postura opuesta a la que eligió el estudiante. Exige que use conectores concesivos («aunque», «a pesar de que») y condicionales.')}
+    `;
+  }
+
+  /* FASE 7: INFORME FINAL Y CREDENCIAL */
+  if (i === 7) {
+    const roleIdx = Number.isInteger(S.answers.role) ? S.answers.role : 0;
+    const decIdx = Number.isInteger(S.answers.decision) ? S.answers.decision : 0;
+    const decNames = ['Ejecución de copia local offline', 'Espera de reconexión Wi-Fi', 'Presentación teórica alternativa'];
+    title = 'Expediente cerrado';
+    lead = 'Redacta el informe oficial del incidente para el jurado y obtén tu credencial de investigación.';
+    body = `
+      <div class="task">
+        <h3>Redacción del informe técnico (Nivel B1)</h3>
+        <p class="muted" style="margin-top:0">Contexto de cierre: Tu equipo aplicó la estrategia de <b>${decNames[decIdx]}</b>.</p>
+        ${field('report', '1. Relato de los hechos (5 a 7 líneas): ¿Qué ocurrió y cómo se resolvió?', 'A las cuatro de la tarde, el equipo estaba preparando… De repente… Mientras tanto… Finalmente…')}
+        ${field('advice', '2. Protocolo preventivo: ¿Qué recomendación das para futuras ferias?', 'Para evitar que esto vuelva a ocurrir, es fundamental que los equipos…')}
+
+        <div class="scaffolding" style="margin-top:16px">
+          <strong style="color:var(--mint);display:block;margin-bottom:6px">✓ Lista de autoevaluación B1 antes de cerrar el caso:</strong>
+          <div class="checklist">
+            <label><input type="checkbox" data-chk="c1" ${S.answers.c1 ? 'checked' : ''}> He contrastado acciones en curso (imperfecto) con hechos puntuales (indefinido).</label>
+            <label><input type="checkbox" data-chk="c2" ${S.answers.c2 ? 'checked' : ''}> He utilizado al menos tres conectores temporales o causales (mientras, de repente, por eso…).</label>
+            <label><input type="checkbox" data-chk="c3" ${S.answers.c3 ? 'checked' : ''}> He incluido una recomendación usando «es necesario que / conviene que + subjuntivo».</label>
+          </div>
+        </div>
+      </div>
+
+      ${talk('Lee tu informe en voz alta con entonación profesional y responde a la pregunta final de tu profesor: «¿Qué habrías hecho tú si el sistema no hubiera guardado ninguna copia?»')}
+
+      ${S.done.includes(7) ? `
+        <div class="finish">
+          <div class="tag">EXPEDIENTE VERIFICADO · CASO CERRADO</div>
+          <h2 style="margin:4px 0">¡Investigación completada con éxito!</h2>
+          <div class="badge-preview">
+            <div>
+              <div style="font-size:12px;color:var(--mint);font-weight:800;letter-spacing:.1em">CREDENCIAL OFICIAL · SPANISH WITH ELKIN</div>
+              <div style="font-size:24px;font-weight:800;margin:4px 0">${roleData[roleIdx].icon} ${esc(S.answers.alias || 'Agente Anónimo')}</div>
+              <div class="muted">Especialidad: ${roleData[roleIdx].name} · Estrategia: ${decNames[decIdx]}</div>
+            </div>
+            <div class="scoreline" style="margin:0">
+              <div class="scorecard"><strong>${score()}/12</strong>Puntuación</div>
+              <div class="scorecard"><strong>8/8</strong>Fases</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn mint" data-download-badge>🏅 Descargar Credencial (PNG)</button>
+            <button type="button" class="btn" data-download>📄 Descargar Informe (.txt)</button>
+            <button type="button" class="btn ghost" onclick="window.print()">🖨️ Imprimir</button>
+          </div>
+        </div>
+      ` : ''}
+      ${guide('6 min. Evalúa la coherencia narrativa y el uso de los tiempos del pasado en el texto final. El alumno puede descargar una insignia visual PNG con su nombre en clave y especialidad.')}
+    `;
+  }
+
+  const ready = canCompleteCurrent();
+  $('#stage').innerHTML = `
+    <div class="mission-hero">
+      ${heroArt(i)}
+      <div class="meta">Fase ${String(i + 1).padStart(2, '0')} / 08 <span class="pill">${missions[i][1]} min</span><span class="pill">${missions[i][2]}</span></div>
+      <h1 tabindex="-1">${title}</h1>
+      <p class="lead">${lead}</p>
+    </div>
+    ${body}
+    <div class="controls">
+      <button type="button" class="btn ghost" data-prev ${i === 0 ? 'disabled' : ''}>← Fase anterior</button>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        ${!ready ? `<span class="muted" style="font-size:12px">Completa los retos de esta fase para continuar</span>` : ''}
+        <button type="button" class="btn primary" data-complete ${!ready ? 'disabled' : ''}>
+          ${i < 7 ? (S.done.includes(i) ? '✓ Fase completada · Siguiente →' : 'Validar y continuar →') : 'Finalizar y generar credencial ✓'}
+        </button>
+      </div>
+    </div>
+  `;
+
+  if (i === 2) bindDragAndDrop();
+  save();
+}
+
+/* Drag & Drop Logic for Mission 3 */
+function bindDragAndDrop() {
+  const list = $('#sortableList');
+  if (!list) return;
+  let dragSrcIdx = null;
+  list.querySelectorAll('.lineitem').forEach(item => {
+    item.addEventListener('dragstart', e => {
+      dragSrcIdx = Number(item.dataset.dragIdx);
+      item.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    item.addEventListener('dragend', () => item.classList.remove('dragging'));
+    item.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+    item.addEventListener('drop', e => {
+      e.preventDefault();
+      const targetIdx = Number(item.dataset.dragIdx);
+      if (dragSrcIdx !== null && dragSrcIdx !== targetIdx) {
+        const moved = S.order.splice(dragSrcIdx, 1)[0];
+        S.order.splice(targetIdx, 0, moved);
+        S.answers.order_checked = false;
+        playTone('click');
+        render();
+      }
+    });
+  });
+}
+
+function navigate(i) {
+  if (i < 0 || i > 7) return;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  S.page = i;
+  render();
+  $('#stage h1').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function award(id, n, good) {
+  if (good) S.scores[id] = n;
+  else delete S.scores[id];
+  playTone(good ? 'ok' : 'bad');
+}
+
+function complete() {
+  if (!canCompleteCurrent()) return;
+  if (!S.done.includes(S.page)) S.done.push(S.page);
+  playTone('ok');
+  if (S.page < 7) navigate(S.page + 1);
+  else render();
+}
+
+/* Improved Speech Synthesis with distinct pitch/rate & voice preloading */
+let cachedVoices = [];
+if ('speechSynthesis' in window) {
+  const loadV = () => { cachedVoices = window.speechSynthesis.getVoices(); };
+  loadV();
+  window.speechSynthesis.onvoiceschanged = loadV;
+}
+
+function speak(j) {
+  const hint = $('#audioHint');
+  const sc = scripts[j];
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    if (hint) hint.textContent = 'Tu navegador no soporta audio sintético. Transcripción desbloqueada.';
+    if (!S.listened.includes(j)) S.listened.push(j);
+    render();
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(sc.text);
+  u.lang = 'es-ES';
+  u.pitch = sc.pitch;
+  u.rate = sc.rate;
+  const esVoices = cachedVoices.filter(v => v.lang.toLowerCase().startsWith('es'));
+  if (esVoices.length) u.voice = esVoices[j % esVoices.length];
+
+  u.onstart = () => {
+    if (hint) hint.innerHTML = `Reproduciendo testimonio de <b>${sc.name}</b> <span class="wave"><i></i><i></i><i></i></span>`;
+  };
+  u.onend = () => {
+    if (!S.listened.includes(j)) {
+      S.listened.push(j);
+      render();
+    }
+    if ($('#audioHint')) $('#audioHint').textContent = `Testimonio de ${sc.name} finalizado. Ya puedes consultar su transcripción.`;
+  };
+  u.onerror = () => {
+    if (!S.listened.includes(j)) S.listened.push(j);
+    render();
+    if ($('#audioHint')) $('#audioHint').textContent = 'Error de audio en este dispositivo. Transcripción desbloqueada.';
+  };
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+/* Download Text Report */
+function downloadReport() {
+  const roleIdx = Number.isInteger(S.answers.role) ? S.answers.role : 0;
+  const text = [
+    'EXPEDIENTE B1: LA ÚLTIMA SEÑAL — INFORME OFICIAL',
+    '================================================',
+    'Agente: ' + (S.answers.alias || 'Anónimo'),
+    'Especialidad: ' + roleData[roleIdx].name,
+    'Puntuación técnica: ' + score() + '/12',
+    '',
+    '1. JUSTIFICACIÓN DE ESTRATEGIA:',
+    S.answers.reason || '—',
+    '',
+    '2. RELATO DE LOS HECHOS:',
+    S.answers.report || '—',
+    '',
+    '3. RECOMENDACIÓN PREVENTIVA:',
+    S.answers.advice || '—'
+  ].join('
+');
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `informe_${(S.answers.alias || 'agente').toLowerCase().replace(/\s+/g, '_')}.txt`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* Generate & Download Visual PNG Badge via Canvas */
+function downloadBadge() {
+  const roleIdx = Number.isInteger(S.answers.role) ? S.answers.role : 0;
+  const canvas = document.createElement('canvas');
+  canvas.width = 800;
+  canvas.height = 420;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  const grad = ctx.createLinearGradient(0, 0, 800, 420);
+  grad.addColorStop(0, '#13172e');
+  grad.addColorStop(1, '#261d52');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 800, 420);
+
+  // Border
+  ctx.strokeStyle = '#7ef7ce';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(18, 18, 764, 384);
+
+  // Header
+  ctx.fillStyle = '#7ef7ce';
+  ctx.font = 'bold 16px sans-serif';
+  ctx.fillText('SPANISH WITH ELKIN · EXPEDIENTE B1 RESUELTO', 48, 68);
+
+  // Title
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('LA ÚLTIMA SEÑAL', 48, 122);
+
+  // Agent Name
+  ctx.fillStyle = '#ffd484';
+  ctx.font = 'bold 30px sans-serif';
+  ctx.fillText((S.answers.alias || 'Agente B1').toUpperCase(), 48, 195);
+
+  // Specialty
+  ctx.fillStyle = '#b49eff';
+  ctx.font = '20px sans-serif';
+  ctx.fillText('Especialidad: ' + roleData[roleIdx].name, 48, 235);
+
+  // Score Stamp
+  ctx.fillStyle = '#19423a';
+  ctx.fillRect(48, 275, 250, 75);
+  ctx.strokeStyle = '#7ef7ce';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(48, 275, 250, 75);
+  ctx.fillStyle = '#7ef7ce';
+  ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(`PUNTUACIÓN: ${score()}/12`, 68, 322);
+
+  // Seal
+  ctx.beginPath();
+  ctx.arc(650, 260, 75, 0, Math.PI * 2);
+  ctx.strokeStyle = '#7ef7ce';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.fillStyle = '#7ef7ce';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('CASO', 650, 252);
+  ctx.fillText('CERRADO', 650, 276);
+
+  const link = document.createElement('a');
+  link.download = 'credencial_la_ultima_senal.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function openNotebook() {
+  const box = $('#notebookContent');
+  if (!S.clues.length) {
+    box.innerHTML = '<p class="muted">Aún no has desbloqueado registros técnicos en la Terminal (Fase 5). Avanza en la investigación para recopilar pruebas.</p>';
+  } else {
+    box.innerHTML = S.clues.map(idx => `
+      <div style="background:#101526;border:1px solid #35426b;padding:12px;border-radius:12px;margin-bottom:10px">
+        <strong style="color:var(--mint)">${clues[idx][0]} ${clues[idx][1]}</strong>
+        <p style="margin:4px 0 0;font-size:14px">${clues[idx][2]}</p>
+      </div>
+    `).join('');
+  }
+  $('#notebookModal').hidden = false;
+}
+
+function redraw(el) {
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+}
+
+/* Global Event Delegation */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+
+  if (b.id === 'soundToggle') {
+    soundEnabled = !soundEnabled;
+    b.setAttribute('aria-pressed', String(soundEnabled));
+    b.textContent = soundEnabled ? '🔊 Sonido' : '🔇 Silencio';
+    return;
+  }
+  if (b.id === 'notebookBtn') { openNotebook(); return; }
+  if (b.id === 'closeNotebook') { $('#notebookModal').hidden = true; return; }
+  if (b.id === 'teacherBtn') { S.teacher = !S.teacher; redraw(b); return; }
+  if (b.id === 'resetBtn') {
+    if (confirm('¿Reiniciar todo el expediente? Se borrarán tus respuestas actuales.')) {
+      S = fresh();
+      navigate(0);
+    }
+    return;
+  }
+  if ('page' in d) { playTone('click'); navigate(Number(d.page)); return; }
+  if ('prev' in d) { playTone('click'); navigate(S.page - 1); return; }
+  if ('complete' in d) { complete(); return; }
+
+  if ('choice' in d) {
+    playTone('click');
+    S.answers[d.choice] = Number(d.index);
+    S.answers[d.choice + '_checked'] = false;
+    redraw(b);
+    return;
+  }
+  if ('check' in d) {
+    if (!Number.isInteger(S.answers[d.check])) {
+      const f = b.nextElementSibling;
+      f.textContent = '⚠ Selecciona primero una de las opciones.';
+      return;
+    }
+    S.answers[d.check + '_checked'] = true;
+    award(d.check, Number(d.points), S.answers[d.check] === Number(d.correct));
+    redraw(b);
+    return;
+  }
+  if ('move' in d) {
+    const j = Number(d.move), k = j + Number(d.dir);
+    if (k >= 0 && k < S.order.length) {
+      [S.order[j], S.order[k]] = [S.order[k], S.order[j]];
+      S.answers.order_checked = false;
+      playTone('click');
+      redraw(b);
+    }
+    return;
+  }
+  if ('ordercheck' in d) {
+    S.answers.order_checked = true;
+    award('order', 2, S.order.join() === '0,1,2,3,4');
+    redraw(b);
+    return;
+  }
+  if ('clue' in d) {
+    const n = Number(d.clue);
+    if (!S.clues.includes(n)) {
+      S.clues.push(n);
+      playTone('ok');
+    }
+    redraw(b);
+    return;
+  }
+  if ('speak' in d) { speak(Number(d.speak)); return; }
+  if ('transcript' in d) {
+    const k = 'trans' + d.transcript;
+    S.answers[k] = !S.answers[k];
+    redraw(b);
+    return;
+  }
+  if ('download' in d) { downloadReport(); return; }
+  if ('downloadBadge' in d) { downloadBadge(); return; }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.dataset.field) {
+    S.answers[e.target.dataset.field] = e.target.value;
+    // Re-evaluate button state without full re-render to keep cursor position
+    const btn = document.querySelector('[data-complete]');
+    if (btn) btn.disabled = !canCompleteCurrent();
+    save(e.target.dataset.field);
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.dataset.chk) {
+    S.answers[e.target.dataset.chk] = e.target.checked;
+    save(e.target.dataset.chk);
+  }
+});
+
+render();
+</script>
+
+<!-- Firebase Realtime Sync Module (Granular updates + Conflict protection) -->
+<script type="module">
+const el = id => document.getElementById(id);
+const shell = document.querySelector('.shell');
+const invite = new URLSearchParams(location.hash.slice(1)).get('s');
+const teacherUid = 'CeMZb4wds8Vl1cMrIBzGYvjmmr72';
+const config = {
+  apiKey: "AIzaSyDnI5saihAjXIn9OOwk60X4XtB0C65mpn8",
+  authDomain: "spanish-with-elkin-classroom.firebaseapp.com",
+  projectId: "spanish-with-elkin-classroom",
+  storageBucket: "spanish-with-elkin-classroom.firebasestorage.app",
+  messagingSenderId: "500842761121",
+  appId: "1:500842761121:web:ede6d442c65246ad9099e0",
+  databaseURL: "https://spanish-with-elkin-classroom-default-rtdb.firebaseio.com"
+};
+
+function status(message, error = false) {
+  el('remoteStatus').textContent = message;
+  el('remoteStatus').className = error ? 'err' : 'live';
+}
+
+function buttonBusy(btn, fn) {
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try { await fn(); }
+    catch (e) { status('No se pudo completar: ' + (e.code || e.message), true); }
+    finally { btn.disabled = false; }
+  });
+}
+
+function normalize(raw) {
+  const f = fresh();
+  try {
+    const v = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (v && Number.isInteger(v.page) && v.page >= 0 && v.page < 8) {
+      return {
+        ...f,
+        ...v,
+        done: Array.isArray(v.done) ? v.done : [],
+        answers: (v.answers && typeof v.answers === 'object') ? v.answers : {},
+        scores: (v.scores && typeof v.scores === 'object') ? v.scores : {},
+        order: (Array.isArray(v.order) && v.order.length === 5) ? v.order : f.order,
+        clues: Array.isArray(v.clues) ? v.clues : [],
+        listened: Array.isArray(v.listened) ? v.listened : [],
+        teacher: false
+      };
+    }
+  } catch {}
+  return f;
+}
+
+function addAnswer(parent, title, value) {
+  const label = document.createElement('div');
+  label.className = 'muted';
+  label.textContent = title;
+  const div = document.createElement('div');
+  div.className = 'answer';
+  div.textContent = value === undefined || value === '' ? '—' : String(value);
+  parent.append(label, div);
+}
+
+const choicesMap = {
+  role: ['Analista de Sistemas', 'Investigador de Campo', 'Estratega de Crisis', 'Cronista del Caso'],
+  q1: ['Ensayaban la presentación', 'Leo instalaba música', 'El jurado evaluaba', 'Mara borraba archivos'],
+  q2: ['Lo acusa directamente', 'Aclara que no lo culpa', 'Pide desconectar USB', 'Duda de su presencia'],
+  q3: ['funcionó / se caía', 'funcionaba / se cayó', 'había funcionado / caía'],
+  q4: ['Estaba fuera', 'Había 30 testigos mirando', 'USB vacío'],
+  q5: ['Archivo dañado', 'Nombre genérico entre carpetas', 'Guardada en USB'],
+  q6: ['Leo borró el juego', 'Caída de red + copia local intacta', 'Nora olvidó guardar'],
+  q7: ['LEO_MIX_Backup', 'IslaPixel_build_v1', 'sys_autosave_1606', 'Presentacion_Diapositivas'],
+  q8: ['Mientras revisábamos, encontramos…', 'Mientras encontramos, revisábamos…'],
+  decision: ['Plan A: Copia local', 'Plan B: Esperar Wi-Fi', 'Plan C: Presentación sin demo']
+};
+
+try {
+  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js');
+  const { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js');
+  const { getDatabase, ref, set, get, onValue, remove, update } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js');
+  const app = initializeApp(config, invite ? 'student' : 'teacher');
+  const auth = getAuth(app), db = getDatabase(app);
+  await auth.authStateReady();
+  const roomRef = id => ref(db, 'rooms/' + id);
+
+  if (invite !== null) {
+    el('remoteTitle').textContent = 'La última señal · Sala del estudiante';
+    el('teacherBtn').hidden = true;
+    if (!/^[a-f0-9]{32}$/.test(invite)) throw Error('Enlace de sala inválido.');
+    el('studentPanel').hidden = false;
+    status('Enlace verificado. Pulsa Abrir expediente.');
+
+    let active = false, timer, expiration = 0, roomUnsub;
+    onValue(ref(db, '.info/connected'), snap => {
+      const conn = snap.val() === true;
+      if (active) status(conn ? 'Conectado · Sincronización activa con tu profesor.' : 'Sin conexión a internet. No cierres esta ventana.', !conn);
+    });
+
+    buttonBusy(el('joinRoom'), async () => {
+      if (!auth.currentUser || !auth.currentUser.isAnonymous) {
+        if (auth.currentUser) await signOut(auth);
+        await signInAnonymously(auth);
+      }
+      const uid = auth.currentUser.uid;
+      try { await set(ref(db, 'rooms/' + invite + '/studentUid'), uid); } catch {}
+      let r;
+      try { r = (await get(roomRef(invite))).val(); } catch { throw Error('Sala no disponible u ocupada.'); }
+      if (!r || r.studentUid !== uid || !r.open || r.expiresAt <= Date.now()) throw Error('Esta sala está cerrada o ha vencido.');
+
+      S = normalize(r.state || r.answers);
+      expiration = r.expiresAt;
+      active = true;
+
+      // Granular state sync with debounce & flush on pagehide
+      const pushState = async () => {
+        if (!active || Date.now() >= expiration) return;
+        const cleanState = { ...S, teacher: false, updatedAt: Date.now() };
+        try {
+          await update(roomRef(invite), { state: cleanState, answers: JSON.stringify(cleanState) });
+          if (active) status('Progreso guardado en tiempo real.');
+        } catch (e) {
+          status('Error al sincronizar: ' + (e.code || e.message), true);
+        }
+      };
+
+      window.remoteSave = () => {
+        if (!active) return;
+        clearTimeout(timer);
+        timer = setTimeout(pushState, 300);
+      };
+      window.addEventListener('pagehide', () => { clearTimeout(timer); pushState(); });
+
+      const close = () => {
+        active = false;
+        clearTimeout(timer);
+        shell.hidden = true;
+        status('La sesión ha finalizado o la sala fue cerrada por el profesor.', true);
+        if (roomUnsub) roomUnsub();
+      };
+      roomUnsub = onValue(roomRef(invite), snap => {
+        const v = snap.val();
+        if (!v || !v.open || v.expiresAt <= Date.now()) close();
+      }, close);
+      setTimeout(close, Math.max(0, expiration - Date.now()));
+
+      el('studentPanel').hidden = true;
+      shell.hidden = false;
+      render();
+      status('Conectado. Tu profesor puede ver tu avance en directo.');
+    });
+
+  } else {
+    el('remoteTitle').textContent = 'Panel del Profesor';
+    let current = null, roomsUnsub = null, rooms = {};
+
+    function drawRoom() {
+      const r = rooms[current];
+      el('currentRoom').hidden = !r;
+      el('emptyRoom').hidden = !!r;
+      if (!r) return;
+      const active = r.open && r.expiresAt > Date.now();
+      el('roomState').textContent = (active ? '● Sala abierta' : '○ Sala cerrada') + ' · ' + (r.studentUid ? 'Estudiante conectado' : 'Esperando estudiante');
+      el('closeRoom').disabled = !active;
+      el('copyInvite').disabled = !active;
+
+      const box = el('liveAnswers');
+      box.replaceChildren();
+      const rawData = r.state || r.answers;
+      if (!rawData) {
+        addAnswer(box, 'Estado', 'El estudiante aún no ha iniciado la actividad.');
+        return;
+      }
+      const st = normalize(rawData), a = st.answers;
+      const grid = document.createElement('div');
+      grid.className = 'rgrid';
+      box.append(grid);
+
+      addAnswer(grid, 'Nombre en clave', a.alias);
+      addAnswer(grid, 'Fase actual', `${st.page + 1}/8 · ${missions[st.page][0]}`);
+      addAnswer(grid, 'Completadas', `${st.done.length}/8`);
+      addAnswer(grid, 'Puntuación', `${Object.values(st.scores).reduce((x, y) => x + (Number(y) || 0), 0)}/12`);
+
+      for (const [k, optsArr] of Object.entries(choicesMap)) {
+        if (a[k] !== undefined) {
+          const label = k === 'role' ? 'Especialidad' : k === 'decision' ? 'Estrategia' : 'Reto ' + k.slice(1).toUpperCase();
+          addAnswer(grid, label, optsArr[a[k]] ?? '—');
+        }
+      }
+      addAnswer(box, 'Cronología ordenada', st.order.map((idx, pos) => `${pos + 1}. ${timelineEvents[idx].slice(0, 42)}…`).join('
+'));
+      addAnswer(box, 'Argumentación (Fase 7)', a.reason);
+      addAnswer(box, 'Informe final (Fase 8)', a.report);
+      addAnswer(box, 'Recomendación preventiva', a.advice);
+    }
+
+    function drawList() {
+      const list = el('roomList');
+      list.replaceChildren();
+      el('metricRooms').textContent = Object.keys(rooms).length;
+      el('metricOpen').textContent = Object.values(rooms).filter(r => r.open && r.expiresAt > Date.now()).length;
+      el('metricJoined').textContent = Object.values(rooms).filter(r => r.studentUid).length;
+
+      const sorted = Object.entries(rooms).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      for (const [id, r] of sorted) {
+        const row = document.createElement('div');
+        row.className = 'room';
+        const b = document.createElement('button');
+        b.className = 'btn small' + (id === current ? ' primary' : '');
+        const isOpen = r.open && r.expiresAt > Date.now();
+        b.textContent = `${isOpen ? '🟢' : '⚪'} ${new Date(r.createdAt || 0).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} · #${id.slice(0, 6)}`;
+        b.onclick = () => { current = id; drawList(); drawRoom(); };
+        row.append(b);
+        list.append(row);
+      }
+      if (!sorted.length) list.innerHTML = '<p class="muted">No has creado salas todavía.</p>';
+      drawRoom();
+    }
+
+    async function teacherStart() {
+      if (auth.currentUser?.uid !== teacherUid) {
+        if (auth.currentUser) await signOut(auth);
+        el('login').hidden = false;
+        status('Inicia sesión con tu cuenta docente.');
+        return;
+      }
+      el('login').hidden = true;
+      el('teacherPanel').hidden = false;
+      status('Panel docente activo.');
+      roomsUnsub = onValue(ref(db, 'rooms'), snap => {
+        rooms = snap.val() || {};
+        if (!current || !rooms[current]) current = Object.keys(rooms)[0] || null;
+        drawList();
+      }, e => status('Error al leer salas: ' + e.code, true));
+    }
+
+    el('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, el('email').value, el('password').value);
+        el('password').value = '';
+        await teacherStart();
+      } catch (err) {
+        status('Error de acceso: ' + (err.code || err.message), true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    buttonBusy(el('createRoom'), async () => {
+      const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('');
+      await set(roomRef(id), { open: true, createdAt: Date.now(), expiresAt: Date.now() + 3 * 60 * 60 * 1000 });
+      current = id;
+      drawList();
+      status('Sala privada creada. Copia el enlace para tu estudiante.');
+    });
+
+    buttonBusy(el('copyInvite'), async () => {
+      if (!current || !rooms[current]) return;
+      const url = new URL(location.href);
+      url.hash = 's=' + current;
+      try {
+        await navigator.clipboard.writeText(url.href);
+        status('Enlace copiado al portapapeles.');
+      } catch {
+        prompt('Copia este enlace privado:', url.href);
+      }
+    });
+
+    buttonBusy(el('closeRoom'), async () => {
+      if (current && confirm('¿Cerrar esta sala? El estudiante perderá el acceso.')) {
+        await update(roomRef(current), { open: false });
+      }
+    });
+
+    buttonBusy(el('deleteRoom'), async () => {
+      if (current && confirm('¿Eliminar permanentemente esta sala y sus datos?')) {
+        await remove(roomRef(current));
+        current = null;
+        drawList();
+      }
+    });
+
+    buttonBusy(el('logout'), async () => {
+      if (roomsUnsub) roomsUnsub();
+      await signOut(auth);
+      location.reload();
+    });
+
+    const togglePreview = () => {
+      const isHidden = shell.hidden;
+      shell.hidden = !isHidden;
+      el('previewBanner').hidden = !isHidden;
+      if (isHidden) {
+        S.teacher = true;
+        render();
+        el('previewBanner').scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+    el('showLesson').onclick = togglePreview;
+    el('hideLessonBtn').onclick = togglePreview;
+
+    await teacherStart();
+  }
+} catch (e) {
+  status('Error de conexión con Firebase: ' + (e.code || e.message), true);
+}
+</script>
+</body>
+</html>
